@@ -31,9 +31,7 @@
   --color-red-dark: var(--red-dark);
   --font-sans: var(--font-inter);
   --font-display: var(--font-bebas);
-  --font-serif: var(--font-fraunces);
   --font-mono: var(--font-space-mono);
-  --font-technical: var(--font-space-grotesk);
 }
 
 html,
@@ -65,11 +63,6 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
-/* Red glow */
-.red-glow {
-  box-shadow: 0 0 40px -5px rgba(225, 6, 0, 0.4), 0 0 90px -20px rgba(225, 6, 0, 0.25);
-}
-
 /* Scroll bar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -83,17 +76,6 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #e10600;
-}
-
-/* Reveal utility (used with intersection observer) */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Marquee */
@@ -127,19 +109,6 @@ body {
 }
 .btn-sweep:hover::before {
   transform: translateX(0);
-}
-
-/* Scan line sweep */
-@keyframes scan {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(100%);
-  }
-}
-.scan-line {
-  animation: scan 3.5s linear infinite;
 }
 
 /* Pulse dot */

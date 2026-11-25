@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Bebas_Neue, Fraunces, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Inter, Bebas_Neue, Space_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,19 +11,6 @@ const inter = Inter({
 const bebas = Bebas_Neue({
   variable: "--font-bebas",
   weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
   subsets: ["latin"],
   display: "swap",
 });
@@ -58,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${bebas.variable} ${fraunces.variable} ${spaceGrotesk.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${bebas.variable} ${spaceMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ink text-off selection:bg-red selection:text-white">
         {children}
