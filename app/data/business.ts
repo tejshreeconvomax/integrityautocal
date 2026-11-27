@@ -19,19 +19,19 @@ export const services = [
     id: "01",
     name: "Ceramic Coatings",
     short: "Ceramic Coating",
-    tagline: "A hydrophobic shield engineered for the long game.",
+    tagline: "",
     description:
-      "Multi-year ceramic systems that lock in gloss, repel water and contamination, and defend against UV. Prepped, applied, and cured with the discipline of a certified installer.",
-    highlights: ["UV defense", "Hydrophobic", "Chemical resistant", "3–7 year systems"],
+      "Add a protective layer that enhances gloss, encourages water to bead, and makes routine cleaning easier.",
+    highlights: ["Gloss enhancement", "Water repellency", "Easier maintenance", "Surface protection"],
   },
   {
     id: "02",
     name: "Paint Correction",
     short: "Paint Correction",
-    tagline: "Swirls, haze, and etchings — removed, not covered up.",
+    tagline: "",
     description:
-      "Measured, multi-stage machine polishing that resets the clear coat and restores depth. We correct the finish you have so the coating goes over paint that deserves it.",
-    highlights: ["Multi-stage polish", "Depth & clarity", "Pre-coating prep", "Measured results"],
+      "Reduce the appearance of swirls, haze, and other paint imperfections through machine polishing suited to the condition of the finish.",
+    highlights: ["Swirl reduction", "Improved clarity", "Paint assessment", "Coating preparation"],
   },
   {
     id: "03",
@@ -39,8 +39,8 @@ export const services = [
     short: "Interior Detailing",
     tagline: "A cabin returned to the day it was delivered.",
     description:
-      "Deep extraction, leather conditioning, and panel-by-panel attention to the surfaces you touch every day. We don't dress what we didn't clean.",
-    highlights: ["Steam & extraction", "Leather care", "Carpet shampoo", "Odor neutralization"],
+      "Refresh the surfaces you use every day, from seats and carpets to interior panels.",
+    highlights: ["Interior cleaning", "Seats and carpets", "Interior surfaces", "Leather care"],
   },
   {
     id: "04",
@@ -105,31 +105,31 @@ export const testimonials = [
 ] as const;
 
 export const stats = [
-  { k: "55", v: "Verified reviews" },
+  { k: "Reviews", v: "Customer feedback" },
   { k: "7", v: "Service areas" },
   { k: "6", v: "Specialized services" },
-  { k: "100%", v: "In-shop & mobile" },
+  { k: "Mobile", v: "Appointments · ask about availability" },
 ] as const;
 
 export const process = [
   {
     step: "01",
-    label: "Consultation",
-    body: "A real conversation about the vehicle, the goals, and the environment it lives in. No upsell theater.",
+    label: "Tell Us About Your Vehicle",
+    body: "Share your vehicle details, the service you’re considering, and any concerns you want to address.",
   },
   {
     step: "02",
-    label: "Assessment",
-    body: "Paint depth readings, defect mapping, interior triage. We write it down before we touch a thing.",
+    label: "Discuss Your Options",
+    body: "We’ll review your needs and discuss a suitable service and quote.",
   },
   {
     step: "03",
-    label: "Execution",
-    body: "Correction, protection, installation — performed in a controlled environment or at your location.",
+    label: "Service",
+    body: "The work is carried out according to the agreed scope.",
   },
   {
     step: "04",
-    label: "Hand-off",
-    body: "A walk-around, care instructions, and the kind of result that makes the drive home feel longer than it is.",
+    label: "Aftercare",
+    body: "Ask us about caring for your vehicle and maintaining the results after your appointment.",
   },
 ] as const;

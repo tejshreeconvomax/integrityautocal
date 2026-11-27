@@ -17,24 +17,23 @@ export default function Areas() {
           <div className="lg:col-span-6">
             <div className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.4em] text-silver">
               <span className="h-px w-12 bg-red" />
-              <span>Service areas · 07 cities</span>
+              <span>Service areas</span>
             </div>
-            <h2 className="font-display text-6xl leading-[0.78] tracking-tight md:text-[7vw] lg:text-[6.2vw]">
-              <span className="text-off">SERVICE</span>
-              <br />
-              <span className="text-red">AREAS</span><span className="text-off">.</span>
+            <h2 className="font-display text-6xl leading-[0.78] tracking-tight md:whitespace-nowrap md:text-[7vw] lg:whitespace-normal lg:text-[6.2vw]">
+              <span className="text-off">SERVING THE</span>
+              <br className="md:hidden lg:block" />{" "}
+              <span className="text-red">SOUTH BAY</span><span className="text-off">.</span>
             </h2>
           </div>
           <p className="max-w-xl border-l-2 border-red pl-5 text-base leading-relaxed text-off/90 sm:text-lg lg:col-span-5 lg:col-start-8 lg:mb-2">
-            In-shop in Redondo Beach. Mobile across the surrounding six cities. Same
-            standards, same hands.
+            Integrity Auto Salon serves customers in Redondo Beach and surrounding South Bay
+            communities. Contact us to confirm availability for your location and requested service.
           </p>
         </div>
 
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
           {serviceAreas.map((area, index) => {
             const href = slugMap[area];
-            const isHQ = area === "Redondo Beach";
             const card = (
               <>
                 <span className={styles.hoverSurface} />
@@ -43,8 +42,8 @@ export default function Areas() {
                 </span>
                 <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
                 <span className={styles.name}>{area}</span>
-                {isHQ && <span className={styles.hq}>HQ</span>}
-                <span className={styles.meta}>CA · 06 modules</span>
+                
+                <span className={styles.meta}></span>
                 <span className={styles.arrow} aria-hidden="true">
                   <ArrowIcon />
                 </span>
@@ -67,12 +66,12 @@ export default function Areas() {
           })}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-6 border-l-2 border-red pl-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-6 border-l-2 border-red pl-5 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-xs uppercase tracking-[0.25em] text-off/90">
-            Outside the radius? Call the shop — we&apos;ll figure it out.
+            Contact us to confirm availability for your location and requested service.
           </p>
           <a href="#contact" className={styles.cta}>
-            Request a quote
+            Ask About Your Area
             <ArrowIcon />
           </a>
         </div>

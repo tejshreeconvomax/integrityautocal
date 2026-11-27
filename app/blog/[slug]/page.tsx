@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import SectionNav, { type SectionNavItem } from "../../components/SectionNav";
+import PhoneIcon from "../../components/PhoneIcon";
 import { business } from "../../data/business";
 import { getPost, livePosts, posts } from "../../data/posts";
 
@@ -52,7 +53,7 @@ export default async function BlogPostPage({
   const nextUp = [...related, ...extras];
 
   return (
-    <main className="relative bg-ink text-off grain xl:pr-14">
+    <main className="relative bg-ink text-off grain">
       <Nav />
       <SectionNav items={sectionItems} />
 
@@ -82,20 +83,6 @@ export default async function BlogPostPage({
 
         <div className="mx-auto max-w-[1200px] px-6 pb-20 pt-14 md:px-12 md:pb-28 md:pt-20">
           {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-10 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-silver"
-          >
-            <Link href={"/" as never} className="hover:text-off">
-              Home
-            </Link>
-            <span className="text-red">/</span>
-            <Link href={"/blog" as never} className="hover:text-off">
-              Journal
-            </Link>
-            <span className="text-red">/</span>
-            <span className="truncate text-off">{post.category}</span>
-          </nav>
 
           {/* Category + meta */}
           <div className="mb-6 flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.3em] text-silver">
@@ -210,7 +197,7 @@ export default async function BlogPostPage({
                   className="mt-3 flex w-full items-center justify-between border border-off/40 px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-off hover:border-red hover:text-red"
                 >
                   <span className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 bg-red" />
+                    <PhoneIcon />
                     Call
                   </span>
                   {business.phone}

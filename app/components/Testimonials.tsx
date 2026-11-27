@@ -20,21 +20,14 @@ export default function Testimonials() {
           <div className="md:col-span-6">
             <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
               <span className="h-px w-10 bg-red" />
-              <span>Verified customer reviews · 55 total</span>
+              <span>Customer reviews</span>
             </div>
             <h2 className="font-display text-6xl leading-[0.9] tracking-tight text-off md:text-[7vw]">
-              CUSTOMER REVIEWS<span className="text-red">.</span>
+              WHAT CUSTOMERS SAY<span className="text-red">.</span>
             </h2>
           </div>
           <div className="flex items-end md:col-span-6 md:justify-end">
             <div className="flex items-center gap-6">
-              <div>
-                <div className="font-display text-5xl text-off md:text-6xl">5.0</div>
-                <div className="mt-1 text-xs uppercase tracking-[0.3em] text-silver">
-                  Google avg · 55 reviews
-                </div>
-              </div>
-              <div className="h-16 w-px bg-steel" />
               <div className="flex gap-1.5">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg key={i} viewBox="0 0 24 24" className="h-8 w-8 fill-red">

@@ -34,7 +34,7 @@ export default function BlogPage() {
   const rest = posts.filter((p) => p.slug !== featured.slug);
 
   return (
-    <main className="relative bg-ink text-off grain xl:pr-14">
+    <main className="relative bg-ink text-off grain">
       <Nav />
       <SectionNav items={sectionItems} />
 
@@ -43,16 +43,6 @@ export default function BlogPage() {
         <div className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] rounded-full bg-red/15 blur-[160px]" />
 
         <div className="mx-auto max-w-[1600px] px-6 pb-14 pt-14 md:px-12 md:pb-20 md:pt-20">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-10 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-silver"
-          >
-            <Link href={"/" as never} className="hover:text-off">
-              Home
-            </Link>
-            <span className="text-red">/</span>
-            <span className="text-off">Journal</span>
-          </nav>
 
           <div className="grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
@@ -62,7 +52,7 @@ export default function BlogPage() {
               </div>
               <h1 className="font-display text-[14vw] leading-[0.86] tracking-tight text-off md:text-[9vw]">
                 AUTO CARE
-                <br />
+                <br className="md:hidden lg:block" />{" "}
                 BLOG<span className="text-red">.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base text-silver md:text-lg">
@@ -84,7 +74,7 @@ export default function BlogPage() {
                     <li key={c}>
                       <button
                         type="button"
-                        className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${
+                        className={`site-tag border px-3 py-1.5 font-mono uppercase transition-colors ${
                           i === 0
                             ? "border-red bg-red text-white"
                             : "border-steel text-off hover:border-off"
@@ -251,7 +241,7 @@ export default function BlogPage() {
             </div>
             <h2 className="font-display text-4xl leading-[0.95] tracking-tight text-off md:text-6xl">
               GET AUTO CARE TIPS
-              <br />
+              <br className="md:hidden lg:block" />{" "}
               BY EMAIL<span className="text-red">.</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm text-silver md:text-base">

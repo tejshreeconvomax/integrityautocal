@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import PhoneIcon from "./PhoneIcon";
 
 const links = [
   { label: "Home", href: "/" },
@@ -141,9 +142,9 @@ export default function Nav() {
           <div className="space-y-4">
             <a
               href="tel:+13236888846"
-              className="block w-full bg-red py-5 text-center font-display text-xl tracking-wider text-white"
+              className="flex w-full items-center justify-center gap-3 bg-red py-5 text-center font-display text-xl tracking-wider text-white"
             >
-              Call 323-688-8846
+              <PhoneIcon className="h-4 w-4 shrink-0 text-white" /> Call 323-688-8846
             </a>
             <div className="text-center text-xs uppercase tracking-[0.3em] text-silver">
               Redondo Beach · CA

@@ -6,50 +6,40 @@ import { useState } from "react";
 const phases = [
   {
     n: "01",
-    t: "Intake & assessment",
-    d: "Paint depth gauging, defect mapping, interior triage. Everything is written down before we touch a thing.",
-    duration: "45 — 90 min",
+    t: "Consultation and assessment",
+    d: "Tell us about your vehicle and your goals. We’ll review its condition and discuss the proposed work.",
     img: "https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?auto=format&fit=crop&w=1600&q=80",
-    marks: ["Depth gauge", "Defect map", "Written scope"],
   },
   {
     n: "02",
-    t: "Decontamination",
-    d: "Foam, two-bucket, iron removal, clay — the full chemical and mechanical strip. Nothing left on the surface.",
-    duration: "2 — 4 hours",
+    t: "Cleaning and preparation",
+    d: "The exterior is cleaned and prepared for the selected service.",
     img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=80",
-    marks: ["Foam cannon", "pH neutral soap", "Clay bar"],
   },
   {
     n: "03",
-    t: "Paint correction",
-    d: "Measured machine polishing to the stage specified in your tier. We correct to a target, we don't chase forever.",
-    duration: "1 — 3 days",
+    t: "Paint correction, if selected",
+    d: "Machine polishing can reduce the appearance of suitable paint imperfections before coating. The level of correction depends on the vehicle and agreed scope.",
     img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80",
-    marks: ["Depth-metered", "Multi-stage pads", "Panel-by-panel"],
   },
   {
     n: "04",
-    t: "Ceramic install",
-    d: "Panel-by-panel application in a controlled bay. Layer counts and system matched to the chosen tier.",
-    duration: "4 — 8 hours",
+    t: "Coating application",
+    d: "The selected coating is applied to the agreed surfaces.",
     img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1600&q=80",
-    marks: ["Controlled bay", "Layered build", "Wheels + trim"],
   },
   {
     n: "05",
-    t: "Cure & hand-off",
-    d: "12–24h controlled cure. Walk-around, care sheet, maintenance schedule. We stay in your contacts.",
-    duration: "12 — 24 hours",
+    t: "Aftercare",
+    d: "We’ll explain any applicable curing and maintenance instructions for the product used.",
     img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1600&q=80",
-    marks: ["Controlled cure", "Walk-around", "Care sheet"],
   },
 ];
 
 export default function CeramicProtocol() {
   const [idx, setIdx] = useState(0);
   const active = phases[idx];
-  const pct = ((idx + 1) / phases.length) * 100;
+  const pct = (idx / (phases.length - 1)) * 100;
 
   return (
     <section id="protocol" className="relative bg-ink py-24 md:py-32">
@@ -59,28 +49,30 @@ export default function CeramicProtocol() {
           <div className="md:col-span-7">
             <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
               <span className="h-px w-10 bg-red" />
-              <span>Our process · 05 steps</span>
+              <span>Our process</span>
             </div>
-            <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
+            <h2 className="text-off">
               CERAMIC COATING
-              <br />
+              <br className="md:hidden lg:block" />{" "}
               PROCESS<span className="text-red">.</span>
             </h2>
           </div>
           <p className="md:col-span-5 max-w-md text-base text-silver md:ml-auto md:text-right md:text-lg">
-            Every ceramic coating service follows these five clear steps. Select a step to
-            see what happens.
+            Select a step to learn about the ceramic coating process. Paint correction depends
+            on the agreed scope of work.
           </p>
         </div>
 
         {/* Horizontal stepper bar */}
         <div className="mb-10 hidden md:block">
-          <div className="relative h-px bg-steel/40">
-            <span
-              className="absolute left-0 top-0 h-px bg-red transition-all duration-500 ease-out"
-              style={{ width: `${pct}%` }}
-            />
-            <ul className="relative -mt-2 flex justify-between">
+          <div className="relative">
+            <div className="pointer-events-none absolute left-2.5 right-2.5 top-2.5 h-px bg-steel/40">
+              <span
+                className="absolute left-0 top-0 h-px bg-red transition-all duration-500 ease-out"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            <ul className="relative flex justify-between">
               {phases.map((p, i) => {
                 const done = i <= idx;
                 return (
@@ -157,10 +149,6 @@ export default function CeramicProtocol() {
                         >
                           {p.t}
                         </h3>
-                        <div className="mt-1 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-silver">
-                          <span className="h-px w-6 bg-red" />
-                          <span>{p.duration}</span>
-                        </div>
                       </div>
                       <span
                         className={`inline-flex h-9 w-9 shrink-0 items-center justify-center border transition-all duration-500 ${
@@ -236,27 +224,14 @@ export default function CeramicProtocol() {
               </div>
 
               {/* Detail rows */}
-              <div className="grid grid-cols-1 divide-y divide-steel/40 md:grid-cols-5 md:divide-x md:divide-y-0">
-                <div className="col-span-1 p-5 md:col-span-3">
+              <div>
+                <div className="p-5">
                   <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
                     / description
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-off md:text-base">
                     {active.d}
                   </p>
-                </div>
-                <div className="col-span-1 p-5 md:col-span-2">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-                    / includes
-                  </div>
-                  <ul className="mt-2 space-y-1.5 text-xs uppercase tracking-[0.15em] text-off">
-                    {active.marks.map((m) => (
-                      <li key={m} className="flex items-center gap-3">
-                        <span className="h-1 w-3 bg-red" />
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             </div>

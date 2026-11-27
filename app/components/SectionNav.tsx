@@ -46,7 +46,7 @@ export default function SectionNav({ items = sections }: { items?: readonly Sect
 
   return (
     <aside aria-label="Page sections" className="pointer-events-none fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
-      <nav className="pointer-events-auto flex flex-col overflow-visible border-y border-l border-white/15 bg-[#080808]/95 shadow-[-12px_12px_30px_rgba(0,0,0,.3)] backdrop-blur-md">
+      <nav className="pointer-events-auto flex flex-col overflow-visible border-y border-l border-white/15 bg-transparent">
         {items.map((section, index) => {
           const isActive = active === section.id;
           return (
@@ -58,7 +58,7 @@ export default function SectionNav({ items = sections }: { items?: readonly Sect
               className={`group relative flex h-11 w-11 items-center justify-center border-white/10 text-off transition-colors duration-300 ${index > 0 ? "border-t" : ""} ${isActive ? "bg-red text-white" : "hover:bg-red/15 hover:text-red"}`}
             >
               <span className="h-5 w-5"><RailIcon name={section.icon} /></span>
-              <span className="absolute right-full top-0 flex h-full w-0 items-center overflow-hidden whitespace-nowrap border-y border-l border-transparent bg-[#111]/98 px-0 text-[10px] font-bold uppercase tracking-[0.18em] text-white opacity-0 shadow-[-12px_8px_26px_rgba(0,0,0,.28)] transition-all duration-300 group-hover:w-40 group-hover:border-red/60 group-hover:px-4 group-hover:opacity-100">
+              <span className="absolute right-full top-0 flex h-full w-0 items-center overflow-hidden whitespace-nowrap border-y border-l border-transparent bg-transparent px-0 text-[10px] font-bold uppercase tracking-[0.18em] text-white opacity-0 transition-all duration-300 group-hover:w-40 group-hover:border-red/60 group-hover:px-4 group-hover:opacity-100">
                 {section.label}
               </span>
               <span className="sr-only">{section.label}</span>

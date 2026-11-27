@@ -15,14 +15,14 @@ import Footer from "./components/Footer";
 import SectionNav from "./components/SectionNav";
 
 export const metadata: Metadata = {
-  title: "Integrity Auto Salon — Performance · Ceramic Coating, Paint Correction, Detail",
+  title: "Ceramic Coating & Auto Detailing | Integrity Auto Salon",
   description:
-    "Built for the obsessed. Redondo Beach's reference studio for ceramic coating, paint correction, detail, tint and marine care.",
+    "Explore ceramic coating, paint correction, detailing, window tint, and boat detailing from Integrity Auto Salon in the South Bay.",
 };
 
 export default function HomePage() {
   return (
-    <main className="relative bg-ink text-off xl:pr-14">
+    <main className="relative bg-ink text-off">
       <Nav />
       <SectionNav />
       <Hero />

@@ -44,17 +44,16 @@ export default function Process() {
           <div className="lg:col-span-6">
             <div className="mb-5 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.38em] text-silver">
               <span className="h-px w-10 bg-red" />
-              Our process · 04 steps
+              Our process
             </div>
-            <h2 className="font-display text-6xl leading-[0.82] tracking-tight md:text-[7vw] lg:text-[6.4vw]">
-              <span className="text-off">OUR SERVICE</span>
-              <br />
-              <span className="text-red">PROCESS</span><span className="text-off">.</span>
+            <h2 className="font-display text-6xl leading-[0.82] tracking-tight md:whitespace-nowrap md:text-[7vw] lg:whitespace-normal lg:text-[6.4vw]">
+              <span className="text-off">WHAT TO</span>
+              <br className="md:hidden lg:block" />{" "}
+              <span className="text-red">EXPECT</span><span className="text-off">.</span>
             </h2>
           </div>
           <p className="max-w-xl border-l-2 border-red pl-5 text-base leading-relaxed text-off/90 sm:text-lg lg:col-span-5 lg:col-start-8 lg:mb-2">
-            Every service follows a clear process. Here is how we inspect, prepare, and
-            finish your vehicle.
+            Tell us about your vehicle and we’ll discuss the available service options.
           </p>
         </div>
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import SectionNav, { type SectionNavItem } from "../../components/SectionNav";
+import PhoneIcon from "../../components/PhoneIcon";
 import {
   business,
   services,
@@ -16,16 +17,13 @@ const area = {
   shortName: "Redondo",
   state: "California",
   stateShort: "CA",
-  zip: "90277",
-  lat: "33.8406° N",
-  lng: "118.3883° W",
   blurb:
-    "The home shop. Mike's in-shop base of operations for ceramic coating, paint correction, and the kind of detail work that stops people in parking lots along PCH.",
+    "Integrity Auto Salon offers ceramic coating, paint correction, detailing, window tint, and boat detailing for customers in Redondo Beach. Tell us what your vehicle needs, and we’ll discuss the available service options.",
 };
 
 export const metadata: Metadata = {
-  title: `Ceramic Coating & Detailing in ${area.name}, ${area.stateShort} — Integrity Auto Salon`,
-  description: `Integrity Auto Salon's home shop in ${area.name}, ${area.state}. In-shop ceramic coating, paint correction, detailing, tint and marine care. Owner-operated by Mike.`,
+  title: "Auto Detailing in Redondo Beach | Integrity Auto Salon",
+  description: "Explore ceramic coating, paint correction, detailing, window tint, and boat detailing for customers in Redondo Beach, CA.",
 };
 
 const sectionItems: readonly SectionNavItem[] = [
@@ -34,38 +32,46 @@ const sectionItems: readonly SectionNavItem[] = [
   { id: "local-services", label: "Local services", icon: "spark" },
   { id: "local-reviews", label: "Customer reviews", icon: "star" },
   { id: "areas", label: "Service areas", icon: "pin" },
-  { id: "visit", label: "Visit the shop", icon: "grid" },
-  { id: "book", label: "Book the shop", icon: "message" },
+  { id: "visit", label: "Plan your appointment", icon: "grid" },
+  { id: "book", label: "Request a quote", icon: "message" },
 ];
 
 const localBeats = [
   {
     k: "01",
-    t: "Headquarters",
-    d: "Our in-shop base. Everything that needs a controlled bay — correction, ceramic install, tint — happens here on 90277.",
+    t: "Ceramic coating",
+    d: "Add gloss and a protective layer that can make cleaning easier.",
   },
   {
     k: "02",
-    t: "Mobile-ready",
-    d: "Maintenance washes, decontamination, and lighter protection services can be dispatched to driveways across Redondo.",
+    t: "Paint correction",
+    d: "Address the appearance of suitable swirls, haze, and other imperfections.",
   },
   {
     k: "03",
-    t: "Local climate",
-    d: "Salt air, PCH grime, sun exposure. We spec coatings and interiors for the way cars actually live in the South Bay.",
+    t: "Interior and exterior detailing",
+    d: "Keep the surfaces you see and use regularly clean and cared for.",
   },
   {
     k: "04",
-    t: "Owner-operated",
-    d: "Not a chain, not a franchise. Mike touches every car and every quote personally. The buck stops at the hand-off.",
+    t: "Service options",
+    d: "Contact us to confirm which services are available at your location.",
   },
 ];
 
 const localReviews = testimonials.slice(0, 3);
+const serviceDescriptions = [
+  "Enhance gloss and help make routine cleaning easier.",
+  "Reduce the appearance of suitable paint imperfections.",
+  "Clean and refresh seats, carpets, and interior surfaces.",
+  "Care for paint, wheels, and other exterior surfaces.",
+  "Explore options for privacy and heat and UV reduction.",
+  "Clean and care for your boat’s exterior.",
+];
 
 export default function RedondoBeachAreaPage() {
   return (
-    <main className="relative bg-ink text-off grain xl:pr-14">
+    <main className="relative bg-ink text-off grain">
       <Nav />
       <SectionNav items={sectionItems} />
 
@@ -83,48 +89,17 @@ export default function RedondoBeachAreaPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/75 via-ink/80 to-ink" />
         <div className="pointer-events-none absolute -left-32 top-1/3 -z-10 h-[480px] w-[480px] rounded-full bg-red/20 blur-[160px]" />
 
-        {/* Grid overlay */}
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-            backgroundSize: "80px 80px",
-          }}
-        />
-
         <div className="mx-auto max-w-[1600px] px-6 pb-24 pt-16 md:px-12 md:pb-32 md:pt-24">
           {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-10 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-silver"
-          >
-            <Link href={"/" as never} className="hover:text-off">
-              Home
-            </Link>
-            <span className="text-red">/</span>
-            <Link href={"/#areas" as never} className="hover:text-off">
-              Service areas
-            </Link>
-            <span className="text-red">/</span>
-            <span className="text-off">{area.name}</span>
-          </nav>
 
           <div className="grid gap-10 md:grid-cols-12 md:gap-12">
-            <div className="md:col-span-8">
+            <div className="md:col-span-12">
               <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
                 <span className="h-px w-10 bg-red" />
-                <span>Service area · HQ · {area.zip}</span>
+                <span>Auto detailing · Redondo Beach, CA</span>
               </div>
-              <h1 className="font-display text-[16vw] leading-[0.82] tracking-tight text-off md:text-[11vw]">
-                {area.name.split(" ")[0].toUpperCase()}
-                <br />
-                <span className="relative inline-block">
-                  {area.name.split(" ")[1]?.toUpperCase() ?? ""}
-                  <span className="absolute -right-6 -top-4 font-mono text-base text-red md:text-xl">
-                    ®
-                  </span>
-                </span>
+              <h1 className="font-display whitespace-nowrap leading-[0.82] tracking-tight text-off" style={{ fontSize: "min(var(--font-size-h1), 9vw)" }}>
+                REDONDO BEACH
                 <span className="text-red">.</span>
               </h1>
               <p className="mt-8 max-w-xl text-lg text-off/85 md:text-xl">
@@ -136,7 +111,7 @@ export default function RedondoBeachAreaPage() {
                   href="#book"
                   className="btn-sweep group flex items-center gap-3 bg-red px-7 py-5 text-xs font-semibold uppercase tracking-[0.3em] text-white"
                 >
-                  Book {area.shortName}
+                  Request a Quote
                   <svg
                     viewBox="0 0 24 24"
                     className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
@@ -151,57 +126,14 @@ export default function RedondoBeachAreaPage() {
                   href={business.phoneHref}
                   className="group flex items-center gap-3 border border-off/50 px-7 py-5 text-xs font-semibold uppercase tracking-[0.3em] text-off transition-colors hover:border-red hover:text-red"
                 >
-                  <span className="h-2 w-2 bg-red" />
+                  <PhoneIcon />
                   Call {business.phone}
                 </a>
               </div>
             </div>
 
-            {/* Location card */}
-            <aside className="md:col-span-4">
-              <div className="border border-steel/60 bg-carbon/80 p-6 backdrop-blur md:p-7">
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.3em] text-silver">
-                  <span>Location data</span>
-                  <span className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 bg-red pulse-dot" />
-                    Open now
-                  </span>
-                </div>
-                <dl className="mt-5 divide-y divide-steel/40">
-                  <Row k="City" v={area.name} />
-                  <Row k="State" v={`${area.state} · ${area.stateShort}`} />
-                  <Row k="Zip" v={area.zip} />
-                  <Row k="Latitude" v={area.lat} />
-                  <Row k="Longitude" v={area.lng} />
-                  <Row k="Hours" v="09:00 — 18:00" />
-                  <Row k="Mode" v="In-shop + Mobile" />
-                </dl>
-                <div className="mt-5 border-t border-steel/50 pt-4 text-[11px] uppercase tracking-[0.3em] text-silver">
-                  Zone · South Bay / LA County
-                </div>
-              </div>
-            </aside>
           </div>
 
-          {/* Data strip */}
-          <div className="mt-16 grid grid-cols-2 gap-6 border-t border-steel/40 pt-6 text-[11px] uppercase tracking-[0.3em] text-silver md:mt-20 md:grid-cols-4">
-            <div>
-              <div className="text-silver/70">Status</div>
-              <div className="mt-1 text-off">Headquarters</div>
-            </div>
-            <div>
-              <div className="text-silver/70">Services</div>
-              <div className="mt-1 text-off">All 06 modules</div>
-            </div>
-            <div>
-              <div className="text-silver/70">Mobile radius</div>
-              <div className="mt-1 text-off">South Bay · 7 cities</div>
-            </div>
-            <div>
-              <div className="text-silver/70">Reviews</div>
-              <div className="mt-1 text-off">55 · 5.0 avg</div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -210,21 +142,11 @@ export default function RedondoBeachAreaPage() {
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
           <div className="mb-14 grid gap-6 md:grid-cols-12">
             <div className="md:col-span-5">
-              <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
-                <span className="h-px w-10 bg-red" />
-                <span>Why choose our {area.shortName} shop</span>
-              </div>
-              <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
-                AUTO DETAILING IN
-                <br />
-                REDONDO BEACH
-                <span className="text-red">.</span>
-              </h2>
+              <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">VEHICLE CARE FOR REDONDO BEACH<span className="text-red">.</span></h2>
             </div>
             <p className="md:col-span-6 md:col-start-7 max-w-md text-base text-silver md:text-lg">
-              The whole studio is three minutes off PCH. Walk-in on an appointment,
-              hand off the keys, pick up something that looks better than when you drove
-              it off the lot.
+              Coastal conditions, sunlight, and everyday driving can affect a vehicle’s appearance.
+              Regular cleaning and appropriate protection can help you care for its surfaces over time.
             </p>
           </div>
 
@@ -270,19 +192,18 @@ export default function RedondoBeachAreaPage() {
                 <span>06 services · available in {area.shortName}</span>
               </div>
               <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
-                SERVICES AVAILABLE IN
-                <br />
-                REDONDO BEACH<span className="text-red">.</span>
+                SERVICES AVAILABLE TO
+                <br className="md:hidden lg:block" />{" "}
+                REDONDO BEACH CUSTOMERS<span className="text-red">.</span>
               </h2>
             </div>
             <p className="md:col-span-6 max-w-md text-base text-silver md:ml-auto md:text-right md:text-lg">
-              Nothing is off-menu because of the location — this is the shop everything
-              else is dispatched from.
+              Contact us to discuss your vehicle and confirm service availability.
             </p>
           </div>
 
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
+            {services.map((s, index) => (
               <li key={s.id}>
                 <Link
                   href={
@@ -301,12 +222,12 @@ export default function RedondoBeachAreaPage() {
                   </div>
                   <div>
                     <h3 className="font-display text-3xl tracking-wide text-off md:text-4xl">
-                      {s.short}
+                      {s.name === "Boat Detailing" ? s.name : s.short}
                     </h3>
-                    <p className="mt-3 text-sm text-silver">{s.tagline}</p>
+                    <p className="mt-3 text-sm text-silver">{serviceDescriptions[index]}</p>
                   </div>
                   <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-silver transition-colors duration-500 group-hover:text-red">
-                    <span>Open scope</span>
+                    <span>Ask About a Service</span>
                     <span className="inline-flex h-9 w-9 items-center justify-center border border-steel transition-all duration-500 group-hover:border-red group-hover:bg-red group-hover:text-white group-hover:rotate-45">
                       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="square" />
@@ -327,22 +248,17 @@ export default function RedondoBeachAreaPage() {
             <div className="md:col-span-6">
               <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
                 <span className="h-px w-10 bg-red" />
-                <span>Customer reviews · 55 total</span>
+                <span>Customer reviews</span>
               </div>
               <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
-                {area.shortName.toUpperCase()}
-                <br />
                 CUSTOMER REVIEWS<span className="text-red">.</span>
               </h2>
             </div>
             <div className="flex items-end md:col-span-6 md:justify-end">
               <div className="flex items-center gap-6">
                 <div>
-                  <div className="font-display text-5xl text-off md:text-6xl">
-                    5.0
-                  </div>
                   <div className="mt-1 text-xs uppercase tracking-[0.3em] text-silver">
-                    Google · 55 reviews
+                    See what customers have said about their experience with Integrity Auto Salon.
                   </div>
                 </div>
                 <div className="h-16 w-px bg-steel" />
@@ -378,11 +294,12 @@ export default function RedondoBeachAreaPage() {
                   <div className="font-display text-base tracking-wider text-off">
                     {t.name}
                   </div>
-                  <div className="mt-1">{t.date} · {area.name}</div>
+                  <div className="mt-1">{t.date}</div>
                 </footer>
               </blockquote>
             ))}
           </div>
+          <Link href={"/#reviews" as never} className="mt-8 inline-flex text-off hover:text-red">Read Customer Reviews →</Link>
         </div>
       </section>
 
@@ -396,12 +313,13 @@ export default function RedondoBeachAreaPage() {
                 <span>Other areas we serve · South Bay</span>
               </div>
               <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
-                OTHER SERVICE AREAS<span className="text-red">.</span>
+                OTHER SOUTH BAY SERVICE AREAS<span className="text-red">.</span>
               </h2>
             </div>
             <p className="md:col-span-5 max-w-md text-base text-silver md:ml-auto md:text-right md:text-lg">
-              {area.name} is HQ. Mobile services roll out to the six nearby cities below —
-              same standards, same hands.
+              In addition to Redondo Beach, the current service-area list includes Hermosa Beach,
+              Manhattan Beach, Palos Verdes, Rancho Palos Verdes, Rolling Hills, and Torrance.
+              Contact us to confirm availability.
             </p>
           </div>
 
@@ -421,11 +339,6 @@ export default function RedondoBeachAreaPage() {
                         }`}
                       >
                         {a}
-                        {current && (
-                          <span className="ml-4 align-middle text-xs uppercase tracking-[0.3em] text-off">
-                            · You are here
-                          </span>
-                        )}
                       </span>
                     </div>
                     <span className="flex items-center gap-4 text-xs uppercase tracking-[0.25em] text-silver">
@@ -441,33 +354,30 @@ export default function RedondoBeachAreaPage() {
               );
             })}
           </ul>
+          <a href="#book" className="mt-8 inline-flex text-off hover:text-red">Check Availability →</a>
         </div>
       </section>
 
-      {/* Visit the shop */}
+      {/* Appointment information */}
       <section id="visit" className="relative bg-ink py-24 md:py-32">
         <div className="mx-auto grid max-w-[1600px] gap-14 px-6 md:grid-cols-12 md:gap-10 md:px-12">
           <div className="md:col-span-5">
             <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
               <span className="h-px w-10 bg-red" />
-              <span>Visit the shop</span>
+              <span>Appointment information</span>
             </div>
             <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5vw]">
-              VISIT OUR SHOP
-              <br />
-              OR BOOK MOBILE<br />
-              SERVICE<span className="text-red">.</span>
+              PLAN YOUR APPOINTMENT<span className="text-red">.</span>
             </h2>
             <p className="mt-6 max-w-md text-base text-silver md:text-lg">
-              In-shop assessments and installs happen in a controlled bay in {area.name}.
-              Maintenance washes, decon and lighter work can be dispatched to your
-              driveway anywhere in the mobile radius.
+              Contact Integrity Auto Salon to discuss your vehicle, the service you need,
+              and the appointment options available to you.
             </p>
 
             <dl className="mt-10 space-y-5 border-l border-red pl-6">
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.3em] text-silver">
-                  Studio phone
+                  Phone
                 </dt>
                 <dd className="font-display text-3xl text-off">
                   <a href={business.phoneHref}>{business.phone}</a>
@@ -481,54 +391,34 @@ export default function RedondoBeachAreaPage() {
               </div>
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.3em] text-silver">
-                  Address zone
+                  Service area
                 </dt>
                 <dd className="mt-1 text-sm text-off/90">
-                  {area.name}, {area.state} {area.zip}
+                  {area.name}, {area.state}
                 </dd>
               </div>
             </dl>
           </div>
 
-          {/* Map tile */}
+          {/* Appointment panel */}
           <div id="book" className="md:col-span-7">
             <div className="relative overflow-hidden border border-steel/60 bg-carbon">
               <div className="flex items-center justify-between border-b border-steel/60 bg-ink/50 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 bg-red pulse-dot" />
-                  Map · {area.name} HQ
+                  Service area · {area.name}
                 </span>
-                <span>{area.lat} · {area.lng}</span>
+                <span>Contact us for availability</span>
               </div>
               <div className="relative aspect-[16/10]">
                 <Image
                   src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80"
-                  alt={`${area.name} overview`}
+                  alt=""
                   fill
                   sizes="(min-width: 768px) 55vw, 100vw"
                   className="object-cover grayscale"
                 />
                 <div className="absolute inset-0 bg-ink/70" />
-                <div
-                  className="absolute inset-0 opacity-30"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, #525252 1px, transparent 1px), linear-gradient(to bottom, #525252 1px, transparent 1px)",
-                    backgroundSize: "60px 60px",
-                  }}
-                />
-                {/* HQ Pin */}
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <div className="relative flex items-center justify-center">
-                    <span className="absolute h-14 w-14 border border-red/50" />
-                    <span className="absolute h-24 w-24 border border-red/30" />
-                    <span className="absolute h-40 w-40 border border-red/10" />
-                    <span className="relative h-3 w-3 bg-red pulse-dot" />
-                    <span className="absolute top-6 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-off">
-                      HQ · {area.name}
-                    </span>
-                  </div>
-                </div>
                 {/* Reticle corners */}
                 <span className="absolute left-4 top-4 h-4 w-4 border-l-2 border-t-2 border-red" />
                 <span className="absolute right-4 top-4 h-4 w-4 border-r-2 border-t-2 border-red" />
@@ -539,18 +429,18 @@ export default function RedondoBeachAreaPage() {
               <div className="grid grid-cols-2 divide-x divide-steel/40 border-t border-steel/60">
                 <div className="p-5">
                   <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-                    In-shop
+                    Services
                   </div>
                   <div className="mt-2 font-display text-xl text-off">
-                    Correction · Ceramic · Tint
+                    Ceramic coating · Paint correction · Detailing
                   </div>
                 </div>
                 <div className="p-5">
                   <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-                    Mobile
+                    Appointments
                   </div>
                   <div className="mt-2 font-display text-xl text-off">
-                    Detail · Maintenance · Decon
+                    Contact us to confirm availability
                   </div>
                 </div>
               </div>
@@ -570,8 +460,8 @@ export default function RedondoBeachAreaPage() {
                 href={business.phoneHref}
                 className="group flex items-center gap-3 border border-off/50 px-7 py-5 text-xs font-semibold uppercase tracking-[0.3em] text-off transition-colors hover:border-red hover:text-red"
               >
-                <span className="h-2 w-2 bg-red" />
-                Call the shop
+                <PhoneIcon />
+                Call {business.phone}
               </a>
             </div>
           </div>
@@ -583,11 +473,3 @@ export default function RedondoBeachAreaPage() {
   );
 }
 
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex items-baseline justify-between py-3">
-      <dt className="text-xs uppercase tracking-[0.25em] text-silver">{k}</dt>
-      <dd className="font-mono text-sm text-off">{v}</dd>
-    </div>
-  );
-}

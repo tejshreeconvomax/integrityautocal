@@ -5,8 +5,8 @@ import { useRef } from "react";
 
 const shots = [
   {
-    src: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1600&q=80",
-    tag: "Ceramic · Coupe",
+    src: "/bmw-m4-gallery.webp",
+    tag: "Gray BMW M4 driving on a road",
     label: "9H GLOSS · 5YR",
     meta: "01",
   },
@@ -71,8 +71,8 @@ export default function WorkGrid() {
 
   const moveSlider = (direction: number) => {
     sliderRef.current?.scrollBy({
-      left: direction * sliderRef.current.clientWidth * 0.9,
-      behavior: "smooth",
+      left: direction * (sliderRef.current.clientWidth + 16),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
 
@@ -83,65 +83,65 @@ export default function WorkGrid() {
           <div className="md:col-span-6">
             <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
               <span className="h-px w-10 bg-red" />
-              <span>Recent work · 10 selected frames</span>
+              <span>Gallery</span>
             </div>
             <h2 className="font-display text-6xl leading-[0.9] tracking-tight text-off md:text-[7vw]">
-              OUR RECENT WORK.
+              VEHICLE CARE GALLERY.
             </h2>
           </div>
           <div className="md:col-span-6 md:text-right">
             <p className="max-w-md text-base text-silver md:ml-auto">
-              A rotating portfolio of vehicles that rolled through the shop. Every frame
-              shot in-house — nothing stock.
+              Explore examples related to ceramic coating, paint correction, interior
+              detailing, window tint, and boat detailing.
             </p>
             <div className="mt-5 flex flex-wrap gap-3 md:justify-end">
-              <span className="border border-steel/60 bg-carbon px-3 py-1.5 text-[10px] uppercase tracking-[0.3em] text-off">
+              <span className="site-tag border border-steel/60 bg-carbon px-3 py-1.5 uppercase text-off">
                 Ceramic
               </span>
-              <span className="border border-steel/60 bg-carbon px-3 py-1.5 text-[10px] uppercase tracking-[0.3em] text-off">
+              <span className="site-tag border border-steel/60 bg-carbon px-3 py-1.5 uppercase text-off">
                 Correction
               </span>
-              <span className="border border-steel/60 bg-carbon px-3 py-1.5 text-[10px] uppercase tracking-[0.3em] text-off">
+              <span className="site-tag border border-steel/60 bg-carbon px-3 py-1.5 uppercase text-off">
                 Interior
               </span>
-              <span className="border border-steel/60 bg-carbon px-3 py-1.5 text-[10px] uppercase tracking-[0.3em] text-off">
+              <span className="site-tag border border-steel/60 bg-carbon px-3 py-1.5 uppercase text-off">
                 Tint
               </span>
-              <span className="border border-steel/60 bg-carbon px-3 py-1.5 text-[10px] uppercase tracking-[0.3em] text-off">
+              <span className="site-tag border border-steel/60 bg-carbon px-3 py-1.5 uppercase text-off">
                 Marine
               </span>
             </div>
           </div>
         </div>
 
-        <div ref={sliderRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:pb-0">
+        <div ref={sliderRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0">
           {shots.map((shot, i) => {
             // 10 cards in 4 rows: [2,2,2] [3,3] [2,2,2] [3,3]
             const spans = [
-              "col-span-6 md:col-span-2",
-              "col-span-6 md:col-span-2",
-              "col-span-6 md:col-span-2",
-              "col-span-6 md:col-span-3",
-              "col-span-6 md:col-span-3",
-              "col-span-6 md:col-span-2",
-              "col-span-6 md:col-span-2",
-              "col-span-6 md:col-span-2",
-              "col-span-6 md:col-span-3",
-              "col-span-6 md:col-span-3",
+              "lg:col-span-2",
+              "lg:col-span-2",
+              "lg:col-span-2",
+              "lg:col-span-3",
+              "lg:col-span-3",
+              "lg:col-span-2",
+              "lg:col-span-2",
+              "lg:col-span-2",
+              "lg:col-span-3",
+              "lg:col-span-3",
             ];
 
             return (
               <a
                 key={shot.src}
                 href="#contact"
-                className={`w-[calc(100vw-3rem)] shrink-0 snap-start ${spans[i]} group relative isolate block overflow-hidden md:w-auto`}
+                className={`w-full shrink-0 snap-start md:w-[calc((100%-1rem)/2)] lg:w-auto ${spans[i]} group relative isolate block overflow-hidden`}
               >
                 <div className="relative aspect-[4/3] md:aspect-[16/9]">
                   <Image
                     src={shot.src}
                     alt={shot.tag}
                     fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-all duration-[1200ms] ease-out group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
@@ -157,18 +157,18 @@ export default function WorkGrid() {
                   <span className="absolute right-3 bottom-3 h-3 w-3 border-r border-b border-off/70 transition-all duration-500 group-hover:border-red group-hover:h-5 group-hover:w-5" />
 
                   {/* Frame number top-left */}
-                  <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.3em] text-off">
+                  {/* <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.3em] text-off">
                     PROJECT {shot.meta}
-                  </span>
+                  </span> */}
 
                   {/* Content bottom */}
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 md:p-5">
                     <div className="text-[11px] uppercase tracking-[0.3em] text-off">
                       <div className="text-silver transition-colors group-hover:text-off">
-                        {shot.tag}
+                        Vehicle care
                       </div>
                       <div className="mt-1 font-display text-base tracking-wider md:text-lg">
-                        {shot.label}
+                        {String(i + 1).padStart(2, "0")}
                       </div>
                     </div>
                     <span className="inline-flex h-9 w-9 items-center justify-center border border-off/70 bg-ink/60 text-off opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 translate-x-3">
@@ -183,7 +183,7 @@ export default function WorkGrid() {
           })}
         </div>
 
-        <div className="mt-3 flex items-center justify-between md:hidden">
+        <div className="mt-3 flex items-center justify-between lg:hidden">
           <span className="text-[10px] uppercase tracking-[0.28em] text-silver">Swipe to explore</span>
           <div className="flex gap-2">
             <button type="button" onClick={() => moveSlider(-1)} aria-label="Previous work item" className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-off transition-colors hover:border-red hover:text-red">
@@ -196,11 +196,11 @@ export default function WorkGrid() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.3em] text-silver">
-          <span>+ New frames added weekly. Follow @integrityautocal.</span>
-          <a href="#contact" className="group inline-flex items-center gap-3 text-off">
+          {/* <span>+ New frames added weekly. Follow @integrityautocal.</span> */}
+          {/* <a href="#contact" className="group inline-flex items-center gap-3 text-off">
             <span className="h-px w-10 bg-red transition-all duration-500 group-hover:w-20" />
             See the full portfolio
-          </a>
+          </a> */}
         </div>
       </div>
     </section>

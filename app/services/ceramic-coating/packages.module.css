@@ -1,0 +1,127 @@
+.packages {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #393939;
+  border-radius: 12px;
+  background: #171717;
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: #e10600;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px -24px rgba(225, 6, 0, 0.45);
+}
+
+.cardHeader {
+  padding: 1.75rem 1.75rem 1.25rem;
+  border-top: 4px solid #e10600;
+}
+
+.label,
+.priceLabel,
+.inclusionsLabel {
+  display: block;
+  color: #aaa;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0.5rem 0 0;
+  color: #f5f5f4;
+  font-family: var(--font-bebas), sans-serif;
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.priceBlock {
+  margin: 0 1.75rem;
+  padding: 1.2rem 0 1.45rem;
+  border-top: 1px solid #393939;
+  border-bottom: 1px solid #393939;
+}
+
+.price {
+  margin: 0.3rem 0 0;
+  color: #fff;
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(3rem, 4vw, 4.25rem);
+  line-height: 1;
+}
+
+.inclusions {
+  flex: 1;
+  padding: 1.5rem 1.75rem 0;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: #e0e0e0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.check {
+  flex: none;
+  color: #ff4b45;
+  font-weight: 700;
+}
+
+.quote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 1.75rem 1.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e10600;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.quote:hover,
+.quote:focus-visible {
+  border-color: #ff302a;
+  background: #b90500;
+}
+
+.quote:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .packages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .quote { transition: none; }
+  .card:hover, .card:focus-within { transform: none; }
+}

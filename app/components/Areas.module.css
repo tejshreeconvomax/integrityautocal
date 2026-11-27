@@ -113,8 +113,9 @@
   background: rgba(225, 6, 0, 0.1);
   padding: 4px 8px;
   font-family: var(--font-mono), monospace;
-  font-size: 0.625rem;
-  font-weight: 700;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-label);
   letter-spacing: 0.2em;
   color: #ff514b;
 }
@@ -122,8 +123,9 @@
 .meta {
   margin-left: auto;
   white-space: nowrap;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-label);
   text-transform: uppercase;
   letter-spacing: 0.21em;
   color: rgba(245, 245, 244, 0.7);
@@ -171,8 +173,9 @@
   border-radius: 12px;
   background: linear-gradient(135deg, #e10600, #a10703);
   padding: 15px 20px;
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-label);
   text-transform: uppercase;
   letter-spacing: 0.22em;
   color: #fff;

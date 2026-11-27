@@ -2,7 +2,17 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { services } from "../data/business";
+import { services as sharedServices } from "../data/business";
+
+const homeCopy = [
+  { description: "Add a protective layer that enhances gloss, encourages water to bead, and makes routine cleaning easier.", highlights: ["Gloss enhancement", "Water repellency", "Easier maintenance", "Surface protection"] },
+  { description: "Reduce the appearance of swirls, haze, and other paint imperfections through machine polishing suited to the condition of the finish.", highlights: ["Swirl reduction", "Improved clarity", "Paint assessment", "Coating preparation"] },
+  { description: "Refresh the surfaces you use every day, from seats and carpets to interior panels.", highlights: ["Interior cleaning", "Seats and carpets", "Interior surfaces", "Leather care"] },
+  { description: "Clean and care for your vehicle’s exterior, including its paint, wheels, and other exposed surfaces.", highlights: ["Exterior wash", "Paint care", "Wheels", "Surface cleaning"] },
+  { description: "Improve privacy and help reduce heat and UV exposure with professionally installed window film.", highlights: ["Heat reduction", "UV protection", "Privacy", "Professional installation"] },
+  { description: "Clean and care for your boat’s exterior with detailing suited to its surfaces and condition.", highlights: ["Exterior cleaning", "Surface care", "Polishing", "Marine detailing"] },
+];
+const services = sharedServices.map((service, index) => ({ ...service, ...homeCopy[index] }));
 
 const images = [
   "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80",
@@ -17,7 +27,10 @@ export default function ServiceList() {
   const [idx, setIdx] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const active = services[idx];
+  const changeService = (direction: number) =>
+    setIdx((current) => (current + direction + services.length) % services.length);
 
   const handleMove = (e: React.MouseEvent) => {
     const el = stageRef.current;
@@ -34,26 +47,26 @@ export default function ServiceList() {
       {/* Section head */}
       <div className="mx-auto mb-14 flex max-w-[1600px] flex-col gap-6 px-6 md:mb-20 md:flex-row md:items-end md:justify-between md:px-12">
         <div>
-          <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
+          {/* <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
             <span className="h-px w-10 bg-red" />
             <span>Services · 06 options</span>
-          </div>
+          </div> */}
           <h2 className="font-display text-6xl leading-[0.9] tracking-tight text-off md:text-[8vw]">
-            OUR SERVICES<span className="text-red">.</span>
+            SERVICES FOR YOUR VEHICLE<span className="text-red">.</span>
           </h2>
         </div>
         <div className="flex items-end gap-10">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
+            {/* <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
               Now featuring
-            </div>
+            </div> */}
             <div className="mt-2 font-display text-2xl tracking-wider text-off md:text-3xl">
               <span className="text-red">/</span> {String(idx + 1).padStart(2, "0")} —{" "}
               {active.short}
             </div>
           </div>
-          <div className="hidden max-w-xs text-right text-sm text-silver md:block">
-            Choose a service to see what is included.
+          <div className="hidden max-w-xs text-right text-sm text-silver lg:block">
+            Choose a service to learn more about how we can help care for your vehicle.
           </div>
         </div>
       </div>
@@ -64,12 +77,19 @@ export default function ServiceList() {
           ref={stageRef}
           onMouseMove={handleMove}
           onMouseLeave={handleLeave}
-          className="group relative md:col-span-7"
+          className="group relative md:col-span-12 lg:col-span-7"
         >
           <div
             className="relative aspect-[4/3] overflow-hidden border border-steel/50 bg-ink transition-transform duration-500 ease-out md:aspect-[16/11]"
             style={{
               transform: `perspective(1200px) rotateX(${tilt.y * -3}deg) rotateY(${tilt.x * 4}deg)`,
+            }}
+            onTouchStart={(event) => { touchStartX.current = event.touches[0].clientX; }}
+            onTouchEnd={(event) => {
+              if (touchStartX.current === null || !window.matchMedia("(min-width: 768px) and (max-width: 1023px)").matches) return;
+              const distance = event.changedTouches[0].clientX - touchStartX.current;
+              touchStartX.current = null;
+              if (Math.abs(distance) > 50) changeService(distance < 0 ? 1 : -1);
             }}
           >
             {/* Image stack with crossfade */}
@@ -80,7 +100,8 @@ export default function ServiceList() {
                 alt={services[i].name}
                 fill
                 priority={i === 0}
-                sizes="(min-width: 768px) 55vw, 100vw"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                aria-hidden={idx !== i}
                 className={`object-cover transition-all duration-[1200ms] ease-out ${
                   idx === i
                     ? "scale-100 opacity-100 grayscale-0"
@@ -119,7 +140,7 @@ export default function ServiceList() {
                 {active.name}
               </h3>
               <p className="mt-3 max-w-xl text-sm italic text-off/85 md:text-base">
-                {active.tagline}
+                {active.short}
               </p>
             </div>
 
@@ -132,6 +153,21 @@ export default function ServiceList() {
             </div>
           </div>
 
+          <div className="mt-5 hidden items-center justify-between gap-4 md:flex lg:hidden" role="group" aria-label="Service slider controls">
+            <button type="button" onClick={() => changeService(-1)} aria-label="Previous service" className="inline-flex h-12 w-12 items-center justify-center border border-steel text-off transition-colors hover:border-red hover:text-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <span aria-hidden="true">←</span>
+            </button>
+            <div className="flex items-center gap-2" aria-label="Choose a service">
+              {services.map((service, index) => (
+                <button key={service.id} type="button" onClick={() => setIdx(index)} aria-label={`Show ${service.short}`} aria-current={idx === index ? "true" : undefined} className={`h-3 w-3 rounded-full border border-off transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${idx === index ? "border-red bg-red" : "bg-transparent"}`} />
+              ))}
+            </div>
+            <button type="button" onClick={() => changeService(1)} aria-label="Next service" className="inline-flex h-12 w-12 items-center justify-center border border-steel text-off transition-colors hover:border-red hover:text-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p className="sr-only" aria-live="polite">{active.short}, service {idx + 1} of {services.length}</p>
+
           {/* Description + highlights below */}
           <div className="mt-6 grid gap-6 border-t border-steel/50 pt-6 md:grid-cols-12">
             <p className="text-base leading-relaxed text-silver md:col-span-7">
@@ -141,23 +177,26 @@ export default function ServiceList() {
               {active.highlights.map((h) => (
                 <li
                   key={h}
-                  className="border border-steel/60 bg-carbon px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-off"
+                  className="site-tag border border-steel/60 bg-carbon px-3 py-1.5 font-medium uppercase text-off"
                 >
                   {h}
                 </li>
               ))}
             </ul>
           </div>
+          <a href="#contact" className="mt-6 hidden items-center justify-between gap-4 border border-off bg-off px-6 py-4 text-xs font-semibold uppercase tracking-[0.3em] text-ink transition-colors hover:border-red hover:bg-red hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex lg:hidden">
+            <span>Ask About This Service</span><span aria-hidden="true">→</span>
+          </a>
         </div>
 
         {/* Pod grid */}
-        <div className="md:col-span-5">
+        <div className="md:hidden lg:col-span-5 lg:block">
           <div className="mb-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
             <span>Select a service</span>
-            <span className="flex items-center gap-2">
+            {/* <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 bg-red pulse-dot" />
               Live preview
-            </span>
+            </span> */}
           </div>
 
           <ul className="grid grid-cols-2 gap-3">
@@ -230,7 +269,7 @@ export default function ServiceList() {
             href="#contact"
             className="btn-sweep group mt-5 flex items-center justify-between gap-4 border border-off bg-off px-6 py-4 text-xs font-semibold uppercase tracking-[0.3em] text-ink transition-colors duration-500 hover:text-white"
           >
-            <span>Build a scope for {active.short.toLowerCase()}</span>
+            <span>Ask About This Service</span>
             <svg
               viewBox="0 0 24 24"
               className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-2"

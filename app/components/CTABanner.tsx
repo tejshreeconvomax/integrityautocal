@@ -1,4 +1,5 @@
 import { business } from "../data/business";
+import PhoneIcon from "./PhoneIcon";
 
 export default function CTABanner() {
   return (
@@ -23,7 +24,7 @@ export default function CTABanner() {
           </div>
           <h2 className="font-display text-6xl leading-[0.9] tracking-tight text-off md:text-[7vw]">
             PROTECT YOUR
-            <br />
+            <br className="md:hidden lg:block" />{" "}
             VEHICLE<span className="text-red">.</span>
           </h2>
         </div>
@@ -49,7 +50,7 @@ export default function CTABanner() {
             className="group flex w-full items-center justify-between gap-4 border border-off/50 px-7 py-5 text-xs font-semibold uppercase tracking-[0.3em] text-off transition-colors hover:border-red hover:text-red"
           >
             Call {business.phone}
-            <span className="h-2 w-2 bg-red" />
+            <PhoneIcon />
           </a>
         </div>
       </div>

@@ -3,18 +3,18 @@ import Image from "next/image";
 const pillars = [
   {
     kicker: "/ 01",
-    title: "Owner-operated.",
-    body: "Mike runs the shop. The quote, the correction, the hand-off — it's the same person. Accountability is baked in.",
+    title: "Your vehicle.",
+    body: "Your vehicle’s condition and your goals should guide the work.",
   },
   {
     kicker: "/ 02",
-    title: "Premium systems only.",
-    body: "Professional ceramic systems, measured correction, decontamination protocols. We don't carry what we wouldn't put on our own cars.",
+    title: "Your options.",
+    body: "Integrity Auto Salon offers services for routine care, paint improvement, and longer-term protection.",
   },
   {
     kicker: "/ 03",
-    title: "In-shop or mobile.",
-    body: "Controlled environment in Redondo Beach, or a mobile set-up at your location across the South Bay. Same standards either way.",
+    title: "Your goals.",
+    body: "Tell us what you would like to address, and we’ll help you understand the available options.",
   },
 ];
 
@@ -26,8 +26,8 @@ export default function Manifesto() {
         <div className="relative lg:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden md:aspect-[16/8] lg:aspect-[4/5]">
             <Image
-              src="https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?auto=format&fit=crop&w=1600&q=80"
-              alt="Technician applying ceramic coating on a dark vehicle"
+              src="/auto-detailing-equipment.webp"
+              alt="Auto detailing supplies and equipment arranged for a service"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
@@ -53,15 +53,14 @@ export default function Manifesto() {
             <span>Why choose Integrity</span>
           </div>
           <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
-            WHY CHOOSE
-            <br />
-            INTEGRITY
+            VEHICLE CARE WITH
+            <br className="md:hidden lg:block" />{" "}
+            ATTENTION TO DETAIL
             <span className="text-red">.</span>
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-silver md:text-lg">
-            We treat every vehicle like a long-term investment. Correction before coating.
-            Protection calibrated to the environment it lives in. No shortcuts, no filler
-            services, no selling you anything the car doesn&apos;t need.
+            Your vehicle’s condition and your goals should guide the work. Tell us what you
+            would like to address, and we’ll help you understand the available options.
           </p>
 
           <ul className="mt-10 space-y-6 border-l border-steel/60">

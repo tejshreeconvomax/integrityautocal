@@ -30,8 +30,8 @@ export default function Stats() {
                 </span>
               </div>
 
-              <div className="font-display text-7xl leading-[0.75] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(255,255,255,0.08)] sm:text-[84px] lg:text-[5.6vw]">
-                {stat.k}
+              <div className={`font-display leading-none tracking-tight text-white drop-shadow-[0_4px_18px_rgba(255,255,255,0.08)] ${index === 0 || index === 3 ? "text-4xl sm:text-5xl" : "text-7xl sm:text-[84px] lg:text-[5.6vw]"}`}>
+                {index === 0 ? <a href="#reviews">{stat.k}</a> : stat.k}
               </div>
               <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.25em] text-off sm:text-[11px]">
                 {stat.v}

@@ -18,8 +18,8 @@ export default function Contact() {
       <div className="mx-auto grid max-w-[1600px] gap-16 px-6 md:px-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver"><span className="h-px w-10 bg-red" /><span>Contact us</span></div>
-          <h2 className="font-display text-6xl leading-[0.9] tracking-tight text-off md:text-[6vw]">REQUEST A<br /><span className="text-red">QUOTE.</span></h2>
-          <p className="mt-6 max-w-md text-base text-silver md:text-lg">Tell us about the vehicle and the result you want. Mike will come back with scope, timing and an honest quote — not an email funnel.</p>
+          <h2 className="font-display text-6xl leading-[0.9] tracking-tight text-off md:text-[6vw]">REQUEST A<br className="md:hidden lg:block" />{" "}<span className="text-red">QUOTE.</span></h2>
+          <p className="mt-6 max-w-md text-base text-silver md:text-lg">Tell us about your vehicle and the service you need. We’ll follow up to discuss your options.</p>
           <dl className="mt-10 space-y-5 border-l border-red pl-6">
             <div><dt className="text-[11px] uppercase tracking-[0.3em] text-silver">Call</dt><dd className="font-display text-3xl text-off"><a href={business.phoneHref}>{business.phone}</a></dd></div>
             <div><dt className="text-[11px] uppercase tracking-[0.3em] text-silver">Hours</dt><dd className="mt-1 text-sm text-off/90">{business.hours}</dd></div>
@@ -64,7 +64,7 @@ export default function Contact() {
 
             <div className="mt-8"><label className="block text-sm font-bold uppercase tracking-[0.16em] text-white" htmlFor="vehicle-details">Tell us about the vehicle</label><div className="relative mt-3"><span className="pointer-events-none absolute left-4 top-4 h-5 w-5 text-white/75"><FormIcon name="pen" /></span><textarea id="vehicle-details" name="details" rows={4} placeholder="Enter details about your vehicle…" className="min-h-36 w-full resize-y rounded-xl border border-white/35 bg-black/20 px-12 py-4 text-base text-white outline-none transition-all duration-300 placeholder:text-white/40 hover:border-white/55 focus:border-red focus:bg-red/[0.04] focus:ring-2 focus:ring-red/15" /></div></div>
 
-            <button type="submit" className="group mt-8 inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl border border-red bg-[linear-gradient(135deg,#ff211b_0%,#e10600_54%,#990603_100%)] px-7 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-[0_14px_32px_rgba(225,6,0,.26)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_18px_38px_rgba(225,6,0,.38)] sm:mt-10 sm:w-auto sm:min-w-80">Submit request<svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg></button>
+            <button type="submit" className="group mt-8 inline-flex min-h-14 w-full items-center justify-center gap-4 rounded-xl border border-red bg-[linear-gradient(135deg,#ff211b_0%,#e10600_54%,#990603_100%)] px-7 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-[0_14px_32px_rgba(225,6,0,.26)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_18px_38px_rgba(225,6,0,.38)] sm:mt-10 sm:w-auto sm:min-w-80">Send Request<svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg></button>
           </div>
         </form>
       </div>
