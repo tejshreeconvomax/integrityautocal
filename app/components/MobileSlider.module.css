@@ -1,0 +1,16 @@
+.controls { display: none; }
+
+@media (max-width: 767px) {
+  .track.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+  .track:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; color: #b5b5b5; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+  .buttons { display: flex; gap: .5rem; }
+  .buttons button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(255, 255, 255, .25); color: #f5f5f4; transition: border-color .3s ease, color .3s ease; }
+  .buttons button:hover, .buttons button:focus-visible { border-color: #e10600; color: #ff1420; }
+  .buttons button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .buttons svg { width: 1rem; height: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .buttons button { transition: none; } }

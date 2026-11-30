@@ -4,8 +4,11 @@ import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Areas from "../../components/Areas";
+import VehicleCare from "../../components/VehicleCare";
+import MobileSlider from "../../components/MobileSlider";
 import SectionNav, { type SectionNavItem } from "../../components/SectionNav";
 import PhoneIcon from "../../components/PhoneIcon";
+import relatedStyles from "../../services/ceramic-coating/related-services.module.css";
 import {
   business,
   services,
@@ -67,6 +70,14 @@ const serviceDescriptions = [
   "Care for paint, wheels, and other exterior surfaces.",
   "Explore options for privacy and heat and UV reduction.",
   "Clean and care for your boat’s exterior.",
+];
+const serviceImages = [
+  "/bmw-hero.webp",
+  "/paint-detail.webp",
+  "/interior-detail.webp",
+  "/blue-bmw.webp",
+  "/range-rover.webp",
+  "/mobile-service.webp",
 ];
 
 export default function RedondoBeachAreaPage() {
@@ -137,72 +148,34 @@ export default function RedondoBeachAreaPage() {
         </div>
       </section>
 
-      {/* Beats */}
-      <section id="why-redondo" className="relative bg-ink py-24 md:py-32">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-          <div className="mb-14 grid gap-6 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">VEHICLE CARE FOR REDONDO BEACH<span className="text-red">.</span></h2>
-            </div>
-            <p className="md:col-span-6 md:col-start-7 max-w-md text-base text-silver md:text-lg">
-              Coastal conditions, sunlight, and everyday driving can affect a vehicle’s appearance.
-              Regular cleaning and appropriate protection can help you care for its surfaces over time.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-4">
-            {localBeats.map((b) => (
-              <article
-                key={b.k}
-                className="group relative isolate flex flex-col justify-between gap-10 border border-steel/50 bg-carbon p-7 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-red hover:bg-ink hover:[box-shadow:0_30px_80px_-20px_rgba(225,6,0,0.35)]"
-              >
-                <span className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
-                <span className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[300%]" />
-
-                <div className="flex items-start justify-between">
-                  <span className="font-display text-5xl leading-none text-off transition-colors duration-500 group-hover:text-red md:text-6xl">
-                    {b.k}
-                  </span>
-                  <span className="h-2 w-2 bg-red opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                </div>
-                <div>
-                  <h3 className="font-display text-2xl tracking-wide text-off md:text-3xl">
-                    <span className="relative inline-block">
-                      {b.t}
-                      <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
-                    </span>
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-silver transition-colors duration-500 group-hover:text-off/90">
-                    {b.d}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <VehicleCare
+        id="why-redondo"
+        location={area.name}
+        description="Coastal conditions, sunlight, and everyday driving can affect a vehicle’s appearance. Regular cleaning and appropriate protection can help you care for its surfaces over time."
+        items={localBeats}
+      />
 
       {/* Services available */}
-      <section id="local-services" className="relative bg-carbon py-24 md:py-32">
+      <section id="local-services" className={relatedStyles.section}>
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-          <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-6">
+          <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div>
               <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
                 <span className="h-px w-10 bg-red" />
-                <span>06 services · available in {area.shortName}</span>
+                <span>services available in {area.shortName}</span>
               </div>
-              <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
+              <h2 className="text-off">
                 SERVICES AVAILABLE TO
                 <br className="md:hidden lg:block" />{" "}
                 REDONDO BEACH CUSTOMERS<span className="text-red">.</span>
               </h2>
             </div>
-            <p className="md:col-span-6 max-w-md text-base text-silver md:ml-auto md:text-right md:text-lg">
+            <p className="max-w-md text-base text-silver md:ml-auto md:text-right md:text-lg">
               Contact us to discuss your vehicle and confirm service availability.
             </p>
           </div>
 
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <MobileSlider id="local-services-slider" label="services" className={relatedStyles.grid} as="ul">
             {services.map((s, index) => (
               <li key={s.id}>
                 <Link
@@ -211,24 +184,25 @@ export default function RedondoBeachAreaPage() {
                       ? ("/services/ceramic-coating" as never)
                       : ("/#services" as never)
                   }
-                  className="group relative isolate flex h-full flex-col justify-between gap-10 overflow-hidden border border-steel/50 bg-ink p-6 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-red hover:[box-shadow:0_30px_80px_-20px_rgba(225,6,0,0.35)] md:p-7"
+                  className={relatedStyles.card}
                 >
-                  <span className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
-                  <span className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[300%]" />
-
-                  <div className="flex items-start justify-between">
-                    <span className="font-mono text-xs text-silver">/ {s.id}</span>
-                    <span className="h-1.5 w-1.5 bg-red pulse-dot" />
+                  <div className={relatedStyles.image}>
+                    <Image
+                      src={serviceImages[index]}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw"
+                      className={relatedStyles.photo}
+                    />
+                    <span className="absolute left-5 top-5 z-10 font-mono text-xs text-off">/ {s.id}</span>
                   </div>
-                  <div>
-                    <h3 className="font-display text-3xl tracking-wide text-off md:text-4xl">
+                  <div className={relatedStyles.content}>
+                    <h3 className={relatedStyles.title}>
                       {s.name === "Boat Detailing" ? s.name : s.short}
                     </h3>
-                    <p className="mt-3 text-sm text-silver">{serviceDescriptions[index]}</p>
-                  </div>
-                  <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-silver transition-colors duration-500 group-hover:text-red">
-                    <span>Ask About a Service</span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center border border-steel transition-all duration-500 group-hover:border-red group-hover:bg-red group-hover:text-white group-hover:rotate-45">
+                    <p className={relatedStyles.description}>{serviceDescriptions[index]}</p>
+                    <span className="mt-4 block text-xs uppercase tracking-[0.25em] text-silver">Ask About a Service</span>
+                    <span className={relatedStyles.arrow} aria-hidden="true">
                       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="square" />
                       </svg>
@@ -237,7 +211,7 @@ export default function RedondoBeachAreaPage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </MobileSlider>
         </div>
       </section>
 
@@ -273,7 +247,7 @@ export default function RedondoBeachAreaPage() {
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <MobileSlider id="local-reviews-slider" label="reviews" className="grid gap-5 md:grid-cols-3">
             {localReviews.map((t, i) => (
               <blockquote
                 key={t.name}
@@ -298,7 +272,7 @@ export default function RedondoBeachAreaPage() {
                 </footer>
               </blockquote>
             ))}
-          </div>
+          </MobileSlider>
           <Link href={"/#reviews" as never} className="mt-8 inline-flex text-off hover:text-red">Read Customer Reviews →</Link>
         </div>
       </section>

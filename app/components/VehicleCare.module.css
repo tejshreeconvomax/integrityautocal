@@ -1,0 +1,62 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 6rem 0;
+  background: radial-gradient(ellipse 300px 240px at 0% 0%, rgba(196, 0, 0, .17), transparent 70%), radial-gradient(ellipse 300px 240px at 100% 100%, rgba(196, 0, 0, .17), transparent 70%), #080808;
+}
+
+.section::before, .section::after {
+  position: absolute;
+  z-index: -1;
+  width: 2px;
+  height: 220px;
+  background: linear-gradient(transparent, #ed0a12, transparent);
+  box-shadow: 0 0 24px 5px rgba(210, 0, 0, .3);
+  content: "";
+  transform: rotate(35deg);
+  pointer-events: none;
+}
+.section::before { top: -90px; left: 55px; }
+.section::after { right: 55px; bottom: -90px; }
+
+.headingRow { display: grid; gap: 2rem; align-items: center; margin-bottom: 4rem; }
+.heading { margin: 0; font-family: var(--font-bebas), sans-serif; font-size: clamp(3rem, 5.5vw, 6.5rem); line-height: .9; letter-spacing: -.02em; color: #f5f5f4; }
+.heading span { color: #e10600; }
+.intro { max-width: 48rem; margin: 0; border-left: 2px solid #e10600; padding-left: 2rem; color: #c4c4c4; font-size: clamp(1rem, 1.25vw, 1.35rem); line-height: 1.5; }
+.grid { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.grid::-webkit-scrollbar { display: none; }
+.grid:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.card { position: relative; display: flex; min-width: 0; min-height: 340px; flex-direction: column; overflow: hidden; padding: 2rem; border: 1px solid #494949; border-radius: 14px; background: linear-gradient(135deg, #151515, #0d0d0d); transition: border-color .35s ease, background .35s ease, box-shadow .35s ease; }
+.card { flex: 0 0 100%; scroll-snap-align: start; }
+.sliderControls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; color: #b5b5b5; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.sliderButtons { display: flex; gap: .5rem; }
+.sliderButtons button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(255, 255, 255, .25); color: #f5f5f4; transition: border-color .3s ease, color .3s ease; }
+.sliderButtons button:hover, .sliderButtons button:focus-visible { border-color: #e10600; color: #ff1420; }
+.sliderButtons button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sliderButtons svg { width: 1rem; height: 1rem; }
+.card::before { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(80, 9, 9, .36), rgba(29, 8, 8, .25)); content: ""; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.card:hover { border-color: #fa1420; box-shadow: inset 0 0 0 1px #fa1420; }
+.card:hover::before { opacity: 1; }
+.cardTop { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: 100px; margin-bottom: 1.25rem; }
+.icon { display: flex; width: 110px; height: 88px; align-items: center; justify-content: flex-start; }
+.icon img { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.number { position: relative; display: flex; min-width: 3.8rem; height: 3.5rem; align-items: center; justify-content: center; color: #565656; font-family: var(--font-bebas), sans-serif; font-size: 3.5rem; font-style: italic; line-height: 1; transition: color .35s ease, background .35s ease; transform: skewX(-16deg); border-radius: 4px; }
+.number span { transform: skewX(16deg); }
+.card:hover .number { background: #ff1420; color: #fff; }
+.title { position: relative; margin: 0; font-family: var(--font-bebas), sans-serif; font-size: clamp(1.65rem, 1.9vw, 2.25rem); line-height: 1.05; color: #f5f5f4; }
+.underline { position: relative; display: block; width: 4rem; height: 5px; margin: 1.2rem 0 1.4rem; background: #ff1420; }
+.description { position: relative; margin: 0; color: #d0d0d0; font-size: clamp(1rem, 1.15vw, 1.25rem); line-height: 1.45; }
+
+@media (min-width: 768px) {
+  .section { padding: 8rem 0; }
+  .headingRow { grid-template-columns: 5fr 6fr; gap: 4rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; overflow: visible; }
+  .sliderControls { display: none; }
+}
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::before, .number, .sliderButtons button { transition: none; }
+}
