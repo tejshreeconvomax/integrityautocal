@@ -26,8 +26,8 @@ export default function Manifesto() {
         <div className="relative lg:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden md:aspect-[16/8] lg:aspect-[4/5]">
             <Image
-              src="/auto-detailing-equipment.webp"
-              alt="Auto detailing supplies and equipment arranged for a service"
+              src="/mobile-service.webp"
+              alt="Rivian and Integrity Auto Salon mobile service van"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"

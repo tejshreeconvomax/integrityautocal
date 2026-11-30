@@ -57,9 +57,9 @@ export default function Areas() {
                     {card}
                   </Link>
                 ) : (
-                  <a href="#contact" className={styles.card}>
+                  <Link href="/#contact" className={styles.card}>
                     {card}
-                  </a>
+                  </Link>
                 )}
               </li>
             );
@@ -70,10 +70,10 @@ export default function Areas() {
           <p className="text-xs uppercase tracking-[0.25em] text-off/90">
             Contact us to confirm availability for your location and requested service.
           </p>
-          <a href="#contact" className={styles.cta}>
+          <Link href="/#contact" className={styles.cta}>
             Ask About Your Area
             <ArrowIcon />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

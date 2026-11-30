@@ -5,62 +5,62 @@ import { useRef } from "react";
 
 const shots = [
   {
-    src: "/bmw-m4-gallery.webp",
-    tag: "Gray BMW M4 driving on a road",
+    src: "/bmw-profile.webp",
+    tag: "Green BMW coupe in profile",
     label: "9H GLOSS · 5YR",
     meta: "01",
   },
   {
-    src: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80",
-    tag: "Correction · Sedan",
+    src: "/black-corvette.webp",
+    tag: "Black Corvette after detailing",
     label: "2-STAGE POLISH",
     meta: "02",
   },
   {
-    src: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1600&q=80",
-    tag: "Tint · SUV",
+    src: "/rivian-suv.webp",
+    tag: "White Rivian SUV",
     label: "35% ALL AROUND",
     meta: "03",
   },
   {
-    src: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=80",
-    tag: "Detail · Classic",
+    src: "/classic-porsche.webp",
+    tag: "Classic black Porsche",
     label: "FULL RESET",
     meta: "04",
   },
   {
-    src: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1600&q=80",
-    tag: "Ceramic · Grand Tourer",
+    src: "/silver-corvette.webp",
+    tag: "Silver Corvette outdoors",
     label: "7YR SYSTEM",
     meta: "05",
   },
   {
-    src: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80",
-    tag: "Ceramic · Sedan",
+    src: "/interior-detail.webp",
+    tag: "Clean vehicle footwell and door sill",
     label: "WATER-OFF",
     meta: "06",
   },
   {
-    src: "https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?auto=format&fit=crop&w=1600&q=80",
-    tag: "Correction · Coupe",
+    src: "/white-porsche.webp",
+    tag: "White Porsche sedan",
     label: "SWIRLS REMOVED",
     meta: "07",
   },
   {
-    src: "https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?auto=format&fit=crop&w=1600&q=80",
-    tag: "Interior · Cabin",
+    src: "/wheel-detail.webp",
+    tag: "Detailed wheel on a dark vehicle",
     label: "DEEP EXTRACTION",
     meta: "08",
   },
   {
-    src: "https://images.unsplash.com/photo-1547245324-d777c6f05e80?auto=format&fit=crop&w=1600&q=80",
-    tag: "Exterior · SUV",
+    src: "/black-suv.webp",
+    tag: "Black Volkswagen SUV",
     label: "FULL DECON",
     meta: "09",
   },
   {
-    src: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1600&q=80",
-    tag: "Hand-off · Studio",
+    src: "/porsche-suv.webp",
+    tag: "Gray Porsche SUV outdoors",
     label: "DELIVERED",
     meta: "10",
   },
@@ -70,8 +70,13 @@ export default function WorkGrid() {
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const moveSlider = (direction: number) => {
-    sliderRef.current?.scrollBy({
-      left: direction * (sliderRef.current.clientWidth + 16),
+    const slider = sliderRef.current;
+    const firstCard = slider?.firstElementChild;
+    if (!slider || !(firstCard instanceof HTMLElement)) return;
+
+    const gap = parseFloat(window.getComputedStyle(slider).columnGap) || 0;
+    slider.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
@@ -114,27 +119,12 @@ export default function WorkGrid() {
           </div>
         </div>
 
-        <div ref={sliderRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0">
-          {shots.map((shot, i) => {
-            // 10 cards in 4 rows: [2,2,2] [3,3] [2,2,2] [3,3]
-            const spans = [
-              "lg:col-span-2",
-              "lg:col-span-2",
-              "lg:col-span-2",
-              "lg:col-span-3",
-              "lg:col-span-3",
-              "lg:col-span-2",
-              "lg:col-span-2",
-              "lg:col-span-2",
-              "lg:col-span-3",
-              "lg:col-span-3",
-            ];
-
-            return (
+        <div id="work-carousel" ref={sliderRef} role="region" aria-label="Vehicle care gallery" className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {shots.map((shot, i) => (
               <a
                 key={shot.src}
                 href="#contact"
-                className={`w-full shrink-0 snap-start md:w-[calc((100%-1rem)/2)] lg:w-auto ${spans[i]} group relative isolate block overflow-hidden`}
+                className="group relative isolate block w-full shrink-0 snap-start overflow-hidden md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
               >
                 <div className="relative aspect-[4/3] md:aspect-[16/9]">
                   <Image
@@ -179,20 +169,16 @@ export default function WorkGrid() {
                   </div>
                 </div>
               </a>
-            );
-          })}
+          ))}
         </div>
 
-        <div className="mt-3 flex items-center justify-between lg:hidden">
-          <span className="text-[10px] uppercase tracking-[0.28em] text-silver">Swipe to explore</span>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => moveSlider(-1)} aria-label="Previous work item" className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-off transition-colors hover:border-red hover:text-red">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 5-7 7 7 7" /></svg>
-            </button>
-            <button type="button" onClick={() => moveSlider(1)} aria-label="Next work item" className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-off transition-colors hover:border-red hover:text-red">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m9 5 7 7-7 7" /></svg>
-            </button>
-          </div>
+        <div className="mt-3 flex justify-end gap-2">
+          <button type="button" onClick={() => moveSlider(-1)} aria-controls="work-carousel" aria-label="Previous work item" className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-off transition-colors hover:border-red hover:text-red">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <button type="button" onClick={() => moveSlider(1)} aria-controls="work-carousel" aria-label="Next work item" className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-off transition-colors hover:border-red hover:text-red">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.3em] text-silver">

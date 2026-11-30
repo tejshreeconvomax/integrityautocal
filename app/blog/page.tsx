@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import Areas from "../components/Areas";
 import SectionNav, { type SectionNavItem } from "../components/SectionNav";
 import { business } from "../data/business";
 import { posts } from "../data/posts";
@@ -27,6 +28,7 @@ const sectionItems: readonly SectionNavItem[] = [
   { id: "articles", label: "Articles", icon: "grid" },
   { id: "subscribe", label: "Subscribe", icon: "message" },
   { id: "archive-note", label: "Archive note", icon: "spark" },
+  { id: "areas", label: "Service areas", icon: "pin" },
 ];
 
 export default function BlogPage() {
@@ -282,6 +284,7 @@ export default function BlogPage() {
         </div>
       </section>
 
+      <Areas />
       <Footer />
     </main>
   );

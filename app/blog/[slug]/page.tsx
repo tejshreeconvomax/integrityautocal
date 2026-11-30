@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import Areas from "../../components/Areas";
 import SectionNav, { type SectionNavItem } from "../../components/SectionNav";
 import PhoneIcon from "../../components/PhoneIcon";
 import { business } from "../../data/business";
@@ -13,6 +14,7 @@ const sectionItems: readonly SectionNavItem[] = [
   { id: "article-home", label: "Article", icon: "home" },
   { id: "article-body", label: "Read article", icon: "grid" },
   { id: "related", label: "More articles", icon: "spark" },
+  { id: "areas", label: "Service areas", icon: "pin" },
 ];
 
 export function generateStaticParams() {
@@ -427,6 +429,7 @@ export default async function BlogPostPage({
         </div>
       </section>
 
+      <Areas />
       <Footer />
     </main>
   );

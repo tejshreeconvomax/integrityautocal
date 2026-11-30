@@ -15,12 +15,12 @@ const homeCopy = [
 const services = sharedServices.map((service, index) => ({ ...service, ...homeCopy[index] }));
 
 const images = [
-  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
+  "/bmw-hero.webp",
+  "/paint-detail.webp",
+  "/interior-detail.webp",
+  "/blue-bmw.webp",
+  "/range-rover.webp",
+  "/mobile-service.webp",
 ];
 
 export default function ServiceList() {
@@ -97,7 +97,7 @@ export default function ServiceList() {
               <Image
                 key={src}
                 src={src}
-                alt={services[i].name}
+                alt=""
                 fill
                 priority={i === 0}
                 sizes="(min-width: 1024px) 55vw, 100vw"
@@ -216,7 +216,7 @@ export default function ServiceList() {
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <Image
                         src={images[i]}
-                        alt={s.name}
+                        alt=""
                         fill
                         sizes="(min-width: 768px) 20vw, 50vw"
                         className={`object-cover transition-all duration-700 ease-out ${

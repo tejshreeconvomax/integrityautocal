@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
+import Areas from "../../components/Areas";
 import SectionNav, { type SectionNavItem } from "../../components/SectionNav";
 import PhoneIcon from "../../components/PhoneIcon";
 import {
   business,
   services,
-  serviceAreas,
   testimonials,
 } from "../../data/business";
 
@@ -81,7 +81,7 @@ export default function RedondoBeachAreaPage() {
           className="absolute inset-0 -z-10"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=80')",
+              "url('/mobile-service.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -303,60 +303,7 @@ export default function RedondoBeachAreaPage() {
         </div>
       </section>
 
-      {/* Other areas */}
-      <section id="areas" className="relative bg-carbon py-24 md:py-32">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-          <div className="mb-10 grid gap-6 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-7">
-              <div className="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.4em] text-silver">
-                <span className="h-px w-10 bg-red" />
-                <span>Other areas we serve · South Bay</span>
-              </div>
-              <h2 className="font-display text-5xl leading-[0.9] tracking-tight text-off md:text-[5.5vw]">
-                OTHER SOUTH BAY SERVICE AREAS<span className="text-red">.</span>
-              </h2>
-            </div>
-            <p className="md:col-span-5 max-w-md text-base text-silver md:ml-auto md:text-right md:text-lg">
-              In addition to Redondo Beach, the current service-area list includes Hermosa Beach,
-              Manhattan Beach, Palos Verdes, Rancho Palos Verdes, Rolling Hills, and Torrance.
-              Contact us to confirm availability.
-            </p>
-          </div>
-
-          <ul className="divide-y divide-steel/40 border-y border-steel/40">
-            {serviceAreas.map((a, i) => {
-              const current = a === area.name;
-              return (
-                <li key={a} className="group">
-                  <div className="flex items-center justify-between gap-6 py-6 md:py-7">
-                    <div className="flex items-center gap-6">
-                      <span className="w-10 font-mono text-xs text-silver">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        className={`font-display text-3xl tracking-wide md:text-5xl ${
-                          current ? "text-red" : "text-off"
-                        }`}
-                      >
-                        {a}
-                      </span>
-                    </div>
-                    <span className="flex items-center gap-4 text-xs uppercase tracking-[0.25em] text-silver">
-                      <span className="hidden md:inline">{area.stateShort}</span>
-                      <span className="inline-flex h-10 w-10 items-center justify-center border border-steel text-off transition-all duration-500 group-hover:border-red group-hover:bg-red group-hover:text-white">
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="square" />
-                        </svg>
-                      </span>
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <a href="#book" className="mt-8 inline-flex text-off hover:text-red">Check Availability →</a>
-        </div>
-      </section>
+      <Areas />
 
       {/* Appointment information */}
       <section id="visit" className="relative bg-ink py-24 md:py-32">
@@ -412,7 +359,7 @@ export default function RedondoBeachAreaPage() {
               </div>
               <div className="relative aspect-[16/10]">
                 <Image
-                  src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80"
+                  src="/mobile-service.webp"
                   alt=""
                   fill
                   sizes="(min-width: 768px) 55vw, 100vw"

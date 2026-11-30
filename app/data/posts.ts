@@ -31,7 +31,7 @@ export const posts: readonly Post[] = [
       "A quality ceramic coating lasts 2 to 5 years — but coastal living in Redondo Beach changes the equation. Here's an honest, South Bay-specific timeline.",
     author: "Michael Jordan",
     cover:
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80",
+      "/bmw-hero.webp",
     live: true,
     highlights: [
       "Beach-city coatings face salt, marine layer, and heavy UV",
@@ -98,7 +98,7 @@ export const posts: readonly Post[] = [
       "Wax, ceramic, and PPF solve three different problems. Here's how to pick based on how you actually use the car.",
     author: "Michael Jordan",
     cover:
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1800&q=80",
+      "/paint-detail.webp",
     live: true,
     highlights: [
       "Wax is cheap, easy, and gone in six weeks",
@@ -156,7 +156,7 @@ export const posts: readonly Post[] = [
       "Most owners don't notice paint damage until it's expensive. Five signals that your paint is sending up a distress flare right now.",
     author: "Michael Jordan",
     cover:
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=80",
+      "/black-corvette.webp",
     live: true,
     highlights: [
       "Catch it early — same job is a fraction of the cost",
@@ -244,7 +244,7 @@ export const posts: readonly Post[] = [
       "A straightforward wash protocol that keeps your ceramic coating beading for years, not months.",
     author: "Michael Jordan",
     cover:
-      "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1800&q=80",
+      "/interior-detail.webp",
     live: false,
     blocks: [],
   },
@@ -258,7 +258,7 @@ export const posts: readonly Post[] = [
       "A field guide to the two forces that take the biggest toll on paint along the LA coast — and what to do about them.",
     author: "Michael Jordan",
     cover:
-      "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=80",
+      "/silver-corvette.webp",
     live: false,
     blocks: [],
   },
@@ -272,7 +272,7 @@ export const posts: readonly Post[] = [
       "The specific things worth asking a shop before you hand over the keys for a multi-year coating.",
     author: "Michael Jordan",
     cover:
-      "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1800&q=80",
+      "/bmw-hood.webp",
     live: false,
     blocks: [],
   },

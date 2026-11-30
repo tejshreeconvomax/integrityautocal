@@ -5,6 +5,7 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import CeramicProtocol from "../../components/CeramicProtocol";
 import Contact from "../../components/Contact";
+import Areas from "../../components/Areas";
 import SectionNav, { type SectionNavItem } from "../../components/SectionNav";
 import PhoneIcon from "../../components/PhoneIcon";
 import { business, services } from "../../data/business";
@@ -26,6 +27,7 @@ const sectionItems: readonly SectionNavItem[] = [
   { id: "gallery", label: "Gallery", icon: "grid" },
   { id: "faqs", label: "FAQs", icon: "message" },
   { id: "related-services", label: "Related services", icon: "spark" },
+  { id: "areas", label: "Service areas", icon: "pin" },
   { id: "contact", label: "Request a quote", icon: "message" },
 ];
 
@@ -74,17 +76,17 @@ const related = [
   {
     key: "Paint Correction",
     description: "Improve the appearance of suitable paint imperfections before applying protection.",
-    img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=80",
+    img: "/paint-detail.webp",
   },
   {
     key: "Exterior Detailing",
     description: "Clean and care for the exterior as part of your regular maintenance routine.",
-    img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1600&q=80",
+    img: "/blue-bmw.webp",
   },
   {
     key: "Window Tint",
     description: "Explore window film for privacy and heat and UV reduction.",
-    img: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=80",
+    img: "/range-rover.webp",
   },
 ] as const;
 
@@ -100,7 +102,7 @@ export default function CeramicCoatingPage() {
           className="absolute inset-0 -z-10"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=80')",
+              "url('/bmw-hero.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -165,8 +167,8 @@ export default function CeramicCoatingPage() {
           <div className="relative md:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden border border-steel/50">
               <Image
-                src="https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?auto=format&fit=crop&w=1600&q=80"
-                alt="Ceramic application in a controlled studio"
+                src="/wheel-detail.webp"
+                alt="Close-up of a detailed wheel and bodywork"
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"
                 className="object-cover"
@@ -284,27 +286,27 @@ export default function CeramicCoatingPage() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
             {[
               {
-                src: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1600&q=80",
+                src: "/bmw-hood.webp",
                 tag: "Ceramic coating",
               },
               {
-                src: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1600&q=80",
+                src: "/silver-corvette.webp",
                 tag: "Vehicle care",
               },
               {
-                src: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80",
+                src: "/black-corvette.webp",
                 tag: "Ceramic coating",
               },
               {
-                src: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1600&q=80",
+                src: "/blue-bmw.webp",
                 tag: "Vehicle care",
               },
               {
-                src: "https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?auto=format&fit=crop&w=1600&q=80",
+                src: "/white-porsche.webp",
                 tag: "Paint care",
               },
               {
-                src: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1600&q=80",
+                src: "/porsche-suv.webp",
                 tag: "Vehicle care",
               },
             ].map((shot) => (
@@ -437,7 +439,7 @@ export default function CeramicCoatingPage() {
                   <div className={relatedStyles.image}>
                     <Image
                       src={img}
-                      alt={s.name}
+                      alt=""
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className={relatedStyles.photo}
@@ -459,6 +461,7 @@ export default function CeramicCoatingPage() {
         </div>
       </section>
 
+      <Areas />
       <Contact />
 
       <Footer />

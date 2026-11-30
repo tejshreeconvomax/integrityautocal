@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden bg-[#070707] text-off">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_82%_32%,rgba(132,4,4,.46),transparent_35%),linear-gradient(105deg,#070707_0%,#0e0808_51%,#2c0405_100%)]" />
-      <Image src="/cinematic-red-supercar-hero-clean.png" alt="Red sports car in a studio" fill priority sizes="100vw" className="pointer-events-none -z-10 object-cover object-[68%_center]" />
+      <Image src="/bmw-hero.webp" alt="Green BMW photographed after detailing" fill priority sizes="100vw" className="pointer-events-none -z-10 object-cover object-center md:object-[65%_center]" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#070707_0%,rgba(7,7,7,.96)_27%,rgba(7,7,7,.48)_51%,rgba(7,7,7,.12)_76%,rgba(7,7,7,.4)_100%)]" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,7,7,.38)_0%,rgba(7,7,7,.58)_58%,rgba(7,7,7,.18)_100%)] md:hidden" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-[#070707] via-[#070707]/72 to-transparent" />

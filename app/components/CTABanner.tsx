@@ -8,7 +8,7 @@ export default function CTABanner() {
         className="absolute inset-0 -z-10"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=2400&q=80')",
+            "url('/bmw-profile.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

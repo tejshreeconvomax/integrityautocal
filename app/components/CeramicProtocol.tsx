@@ -8,31 +8,31 @@ const phases = [
     n: "01",
     t: "Consultation and assessment",
     d: "Tell us about your vehicle and your goals. We’ll review its condition and discuss the proposed work.",
-    img: "https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?auto=format&fit=crop&w=1600&q=80",
+    img: "/wheel-detail.webp",
   },
   {
     n: "02",
     t: "Cleaning and preparation",
     d: "The exterior is cleaned and prepared for the selected service.",
-    img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1600&q=80",
+    img: "/paint-detail.webp",
   },
   {
     n: "03",
     t: "Paint correction, if selected",
     d: "Machine polishing can reduce the appearance of suitable paint imperfections before coating. The level of correction depends on the vehicle and agreed scope.",
-    img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80",
+    img: "/black-corvette.webp",
   },
   {
     n: "04",
     t: "Coating application",
     d: "The selected coating is applied to the agreed surfaces.",
-    img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1600&q=80",
+    img: "/blue-bmw.webp",
   },
   {
     n: "05",
     t: "Aftercare",
     d: "We’ll explain any applicable curing and maintenance instructions for the product used.",
-    img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1600&q=80",
+    img: "/porsche-suv.webp",
   },
 ];
 
@@ -188,7 +188,7 @@ export default function CeramicProtocol() {
                   <Image
                     key={p.n}
                     src={p.img}
-                    alt={p.t}
+                    alt=""
                     fill
                     priority={i === 0}
                     sizes="(min-width: 768px) 55vw, 100vw"

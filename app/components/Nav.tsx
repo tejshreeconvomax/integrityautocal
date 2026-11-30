@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import PhoneIcon from "./PhoneIcon";
 
 const links = [
@@ -14,9 +15,44 @@ const links = [
   { label: "Contact Us", href: "/#contact" },
 ] as const;
 
+function subscribeToHash(callback: () => void) {
+  let pendingUpdate: ReturnType<typeof setTimeout> | undefined;
+  const onClick = (event: MouseEvent) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href]");
+    if (!(link instanceof HTMLAnchorElement) || link.origin !== window.location.origin) return;
+    clearTimeout(pendingUpdate);
+    pendingUpdate = setTimeout(callback, 0);
+  };
+  window.addEventListener("hashchange", callback);
+  window.addEventListener("popstate", callback);
+  document.addEventListener("click", onClick);
+  return () => {
+    clearTimeout(pendingUpdate);
+    window.removeEventListener("hashchange", callback);
+    window.removeEventListener("popstate", callback);
+    document.removeEventListener("click", onClick);
+  };
+}
+
+function getActiveLink(pathname: string, hash: string) {
+  if (pathname === "/") {
+    if (hash === "#work") return "Gallery";
+    if (hash === "#contact") return "Contact Us";
+    return "Home";
+  }
+  if (pathname === "/services" || pathname.startsWith("/services/")) return "Services";
+  if (pathname === "/areas" || pathname.startsWith("/areas/")) return "Service Areas";
+  if (pathname === "/blog" || pathname.startsWith("/blog/")) return "Blog";
+  return null;
+}
+
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => "");
+  const activeLink = getActiveLink(pathname, hash);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -60,10 +96,11 @@ export default function Nav() {
               <li key={l.href}>
                 <Link
                   href={l.href as never}
+                  aria-current={activeLink === l.label ? (l.href.includes("#") ? "location" : "page") : undefined}
                   className="group relative whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-off/80 transition-colors hover:text-off xl:text-xs xl:tracking-[0.25em]"
                 >
                   {l.label}
-                  <span className={`absolute -bottom-2 left-0 h-0.5 w-full origin-left bg-red transition-transform duration-300 group-hover:scale-x-100 ${l.label === "Home" ? "scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute -bottom-2 left-0 h-0.5 w-full origin-left bg-red transition-transform duration-300 group-hover:scale-x-100 ${activeLink === l.label ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               </li>
             ))}
@@ -97,6 +134,8 @@ export default function Nav() {
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
               className="relative flex h-10 w-10 items-center justify-center text-off lg:hidden"
             >
               <span
@@ -116,6 +155,8 @@ export default function Nav() {
 
       {/* Mobile fullscreen menu */}
       <div
+        id="mobile-menu"
+        inert={!open}
         className={`fixed inset-0 z-40 bg-ink text-off transition-opacity duration-500 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
@@ -127,7 +168,8 @@ export default function Nav() {
                 <Link
                   href={l.href as never}
                   onClick={() => setOpen(false)}
-                  className="group flex items-baseline justify-between border-b border-steel/40 py-5"
+                  aria-current={activeLink === l.label ? (l.href.includes("#") ? "location" : "page") : undefined}
+                  className={`group flex items-baseline justify-between border-b py-5 ${activeLink === l.label ? "border-red text-red" : "border-steel/40"}`}
                 >
                   <span className="font-display text-4xl tracking-wider transition-colors group-hover:text-red">
                     {l.label}
