@@ -9,16 +9,16 @@ import { business } from "../data/business";
 import { posts } from "../data/posts";
 
 export const metadata: Metadata = {
-  title: "Journal — Integrity Auto Salon · Redondo Beach, CA",
+  title: "Auto Care Blog | Integrity Auto Salon",
   description:
-    "Notes from the shop floor — ceramic coating, paint correction, aftercare and the craft behind the work.",
+    "Read practical guides to ceramic coating, paint correction, and vehicle care from Integrity Auto Salon.",
 };
 
 const categories = [
   "All",
   "Ceramic Coating",
   "Paint Correction",
-  "Comparison",
+  "Comparisons",
   "Aftercare",
   "Protection",
 ];
@@ -26,14 +26,23 @@ const categories = [
 const sectionItems: readonly SectionNavItem[] = [
   { id: "journal-home", label: "Journal", icon: "home" },
   { id: "articles", label: "Articles", icon: "grid" },
-  { id: "subscribe", label: "Subscribe", icon: "message" },
-  { id: "archive-note", label: "Archive note", icon: "spark" },
+  { id: "subscribe", label: "Contact", icon: "message" },
   { id: "areas", label: "Service areas", icon: "pin" },
 ];
 
+const indexCopy: Record<string, { title: string; excerpt: string }> = {
+  "how-long-does-ceramic-coating-last": { title: "How Long Does Ceramic Coating Last?", excerpt: "Learn what affects coating durability and how to care for a coated vehicle." },
+  "ceramic-coating-vs-wax-vs-ppf": { title: "Ceramic Coating vs. Wax vs. Paint Protection Film", excerpt: "Compare three approaches to protecting your vehicle’s finish and learn what each one is designed to do." },
+  "5-signs-your-car-needs-paint-correction": { title: "5 Signs Your Car May Benefit From Paint Correction", excerpt: "Learn how to spot common paint imperfections and when to ask for an assessment." },
+  "how-to-wash-ceramic-coated-car": { title: "How to Wash a Ceramic-Coated Car", excerpt: "Learn the basics of washing a coated vehicle and following its care instructions." },
+  "salt-air-sun-coastal-la-paint-protection": { title: "Protecting Your Vehicle From Sun and Coastal Exposure", excerpt: "Explore practical ways to care for a vehicle exposed to sun, salt air, and everyday contaminants." },
+  "best-ceramic-coating-in-redondo-beach": { title: "Choosing a Ceramic Coating Provider", excerpt: "Learn which questions to ask about preparation, product choice, aftercare, and your quote." },
+};
+
 export default function BlogPage() {
-  const featured = posts.find((p) => p.live) ?? posts[0];
-  const rest = posts.filter((p) => p.slug !== featured.slug);
+  const indexPosts = posts.map((post) => ({ ...post, ...indexCopy[post.slug] }));
+  const featured = indexPosts.find((p) => p.live) ?? indexPosts[0];
+  const rest = indexPosts.filter((p) => p.slug !== featured.slug);
 
   return (
     <main className="relative bg-ink text-off grain">
@@ -58,8 +67,8 @@ export default function BlogPage() {
                 BLOG<span className="text-red">.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base text-silver md:text-lg">
-                Short writing from inside the shop — ceramic systems, correction logic,
-                aftercare, and the thinking behind the way we work.
+                Practical information to help you understand ceramic coatings, paint correction,
+                and vehicle care.
               </p>
             </div>
 
@@ -72,18 +81,11 @@ export default function BlogPage() {
                   </span>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {categories.map((c, i) => (
+                  {categories.map((c) => (
                     <li key={c}>
-                      <button
-                        type="button"
-                        className={`site-tag border px-3 py-1.5 font-mono uppercase transition-colors ${
-                          i === 0
-                            ? "border-red bg-red text-white"
-                            : "border-steel text-off hover:border-off"
-                        }`}
-                      >
+                      <span className="site-tag inline-block border border-steel px-3 py-1.5 font-mono uppercase text-off">
                         {c}
-                      </button>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -136,8 +138,6 @@ export default function BlogPage() {
                     <span>{featured.category}</span>
                     <span className="h-px w-6 bg-steel" />
                     <span>{featured.date}</span>
-                    <span className="h-px w-6 bg-steel" />
-                    <span>{featured.read}</span>
                   </div>
                   <h2 className="font-display text-3xl leading-tight tracking-wide text-off md:text-5xl">
                     {featured.title}
@@ -149,7 +149,7 @@ export default function BlogPage() {
                 <div className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-off transition-colors duration-500 group-hover:text-red">
                   <span className="inline-flex items-center gap-3">
                     <span className="h-px w-10 bg-red transition-all duration-500 group-hover:w-20" />
-                    Read the entry
+                    Read Article
                   </span>
                   <span className="inline-flex h-10 w-10 items-center justify-center border border-off/50 text-off transition-all duration-500 group-hover:border-red group-hover:bg-red group-hover:text-white group-hover:rotate-45">
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -205,8 +205,6 @@ export default function BlogPage() {
                       <div className="mb-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-silver">
                         <span className="text-red">●</span>
                         <span>{p.category}</span>
-                        <span className="h-px w-4 bg-steel" />
-                        <span>{p.read}</span>
                       </div>
                       <h3 className="font-display text-2xl leading-tight tracking-wide text-off md:text-[26px]">
                         {p.title}
@@ -216,9 +214,9 @@ export default function BlogPage() {
                       </p>
                     </div>
                     <div className="flex items-center justify-between border-t border-steel/40 pt-4 text-[11px] uppercase tracking-[0.3em] text-silver">
-                      <span>{p.date}</span>
+                      <span>{p.live ? p.date : "Coming soon"}</span>
                       <span className="inline-flex items-center gap-2 text-off transition-colors duration-500 group-hover:text-red">
-                        {p.live ? "Read" : "Soon"}
+                        {p.live ? "Read Article" : "Coming soon"}
                         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M5 12h14M13 5l7 7-7 7" />
                         </svg>
@@ -232,8 +230,17 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* CTA strip */}
       <section id="subscribe" className="relative border-y border-steel/50 bg-carbon py-14 md:py-20">
+        <div className="mx-auto max-w-[1600px] px-6 md:px-12">
+          <h2 className="text-off">Have a Vehicle Care Question?</h2>
+          <p className="mt-4 max-w-xl text-silver">Contact us to discuss ceramic coating, paint correction, or detailing.</p>
+          <Link href={"/#contact" as never} className="btn-sweep mt-6 inline-flex bg-red px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white">Contact Us</Link>
+          <p className="mt-4 text-silver">Have a question about your vehicle? Call <a href={business.phoneHref} className="text-off hover:text-red">{business.phone}</a> or request a quote.</p>
+        </div>
+      </section>
+
+      {/* CTA strip */}
+      {/* <section id="subscribe" className="relative border-y border-steel/50 bg-carbon py-14 md:py-20">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red/10 blur-[160px]" />
         <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-6 md:grid-cols-12 md:px-12">
           <div className="md:col-span-8">
@@ -265,10 +272,10 @@ export default function BlogPage() {
             </button>
           </form>
         </div>
-      </section>
+      </section> */}
 
       {/* Note */}
-      <section id="archive-note" className="relative bg-ink py-16">
+      {/* <section id="archive-note" className="relative bg-ink py-16">
         <div className="mx-auto max-w-[1600px] px-6 text-center md:px-12">
           <p className="mx-auto max-w-xl text-sm uppercase tracking-[0.3em] text-silver">
             + More entries migrating from the archive. For something that can&apos;t wait,{" "}
@@ -282,7 +289,7 @@ export default function BlogPage() {
             .
           </p>
         </div>
-      </section>
+      </section> */}
 
       <Areas />
       <Footer />

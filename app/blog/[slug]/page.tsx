@@ -72,14 +72,6 @@ export default async function BlogPostPage({
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/85 to-ink" />
-          <div
-            className="absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-              backgroundSize: "80px 80px",
-            }}
-          />
         </div>
         <div className="pointer-events-none absolute -right-32 top-1/3 -z-10 h-[480px] w-[480px] rounded-full bg-red/20 blur-[160px]" />
 
@@ -93,8 +85,6 @@ export default async function BlogPostPage({
               {post.category}
             </span>
             <span>{post.date}</span>
-            <span className="h-px w-6 bg-steel" />
-            <span>{post.read}</span>
             <span className="h-px w-6 bg-steel" />
             <span>By {post.author}</span>
           </div>
@@ -139,10 +129,10 @@ export default async function BlogPostPage({
             <span className="absolute right-4 top-4 h-4 w-4 border-r-2 border-t-2 border-red" />
             <span className="absolute left-4 bottom-4 h-4 w-4 border-l-2 border-b-2 border-red" />
             <span className="absolute right-4 bottom-4 h-4 w-4 border-r-2 border-b-2 border-red" />
-            <div className="absolute left-5 bottom-5 flex items-center gap-2 bg-ink/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.3em] text-off backdrop-blur">
+            {/* <div className="absolute left-5 bottom-5 flex items-center gap-2 bg-ink/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.3em] text-off backdrop-blur">
               <span className="h-1.5 w-1.5 bg-red pulse-dot" />
               Fig. 01 — {post.category}
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
@@ -200,9 +190,9 @@ export default async function BlogPostPage({
                 >
                   <span className="flex items-center gap-2">
                     <PhoneIcon />
-                    Call
+                    Call Us Now
                   </span>
-                  {business.phone}
+                  
                 </a>
               </div>
             </div>
@@ -301,11 +291,10 @@ export default async function BlogPostPage({
                     <span>Up next</span>
                   </div>
                   <h3 className="font-display text-2xl leading-tight tracking-wide text-off md:text-3xl">
-                    Want an honest assessment on your car?
+                    {post.slug === "ceramic-coating-vs-wax-vs-ppf" ? "Discuss Ceramic Coating" : post.slug === "5-signs-your-car-needs-paint-correction" ? "Ask for a Paint Assessment" : "Discuss Your Vehicle"}
                   </h3>
                   <p className="mt-2 max-w-xl text-sm text-silver md:text-base">
-                    Drop in on an appointment or send a quick note. We&apos;ll come back
-                    with scope, timing and a quote you can trust.
+                    Contact Integrity Auto Salon to discuss your vehicle and request a quote.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
@@ -313,7 +302,7 @@ export default async function BlogPostPage({
                     href={"/#contact" as never}
                     className="btn-sweep group inline-flex items-center gap-3 bg-red px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-white"
                   >
-                    Request a quote
+                    {post.slug === "ceramic-coating-vs-wax-vs-ppf" ? "Request a Ceramic Coating Quote" : post.slug === "5-signs-your-car-needs-paint-correction" ? "Request a Paint Correction Quote" : "Request a Quote"}
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M5 12h14M13 5l7 7-7 7" />
                     </svg>
@@ -340,8 +329,7 @@ export default async function BlogPostPage({
                     {post.author}
                   </div>
                   <p className="mt-2 max-w-xl text-sm text-silver md:text-base">
-                    Owner-operator at Integrity Auto Salon, Redondo Beach. Writes
-                    occasionally when the shop is quiet.
+                    Vehicle care information from Integrity Auto Cal.
                   </p>
                 </div>
               </div>

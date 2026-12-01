@@ -23,226 +23,245 @@ export type Post = {
 export const posts: readonly Post[] = [
   {
     slug: "how-long-does-ceramic-coating-last",
-    title: "How Long Does Ceramic Coating Actually Last on a Beach-City Car?",
+    title: "How Long Does Ceramic Coating Last?",
     category: "Ceramic Coating",
     date: "September 16, 2026",
     read: "6 min read",
     excerpt:
-      "A quality ceramic coating lasts 2 to 5 years — but coastal living in Redondo Beach changes the equation. Here's an honest, South Bay-specific timeline.",
-    author: "Michael Jordan",
+      "Learn what affects ceramic coating durability, how coastal exposure can affect maintenance, and when to ask for an inspection.",
+    author: "Integrity Auto Cal",
     cover:
       "/bmw-hero.webp",
     live: true,
     highlights: [
-      "Beach-city coatings face salt, marine layer, and heavy UV",
-      "Prep + product quality decide most of the lifespan",
-      "Watch water-beading to spot a coating that's wearing out",
+      "Different products have different expected service lives.",
+      "Preparation and maintenance affect performance.",
+      "Changes in water behavior can be a reason to inspect and clean the surface."
     ],
     blocks: [
       {
-        type: "p",
-        text: "“How long is this coating going to last?” is the first question most customers ask. The honest answer: a quality ceramic coating lasts anywhere from 2 to 5 years, with some premium coatings lasting longer. However, living on the coast changes the equation — a Redondo Beach car faces different challenges than one stored inland in Riverside.",
-      },
-      { type: "h2", text: "Why beach cars are different" },
-      {
-        type: "p",
-        text: "Salt air, the marine layer, and relentless California sun stress paint heavily. Salt adheres to finishes and penetrates gaps. The marine layer deposits damp, mineral-rich moisture most mornings. Unrelenting UV radiation compounds the problem. These factors place extra stress on coatings — which is exactly why maintenance matters so much in coastal areas.",
-      },
-      { type: "h2", text: "What actually decides how long it lasts" },
-      {
-        type: "ul",
-        items: [
-          "Quality of the coating. Professional-grade coatings with multiple layers significantly outlast cheap DIY options.",
-          "The prep work. Improper decontamination and correction before coating causes the coating to bond to grime rather than paint, diminishing longevity.",
-          "How you look after it. Properly washed and rinsed coatings last years; neglected or brush-washed coatings deteriorate quickly.",
-        ],
-      },
-      { type: "h2", text: "A realistic timeline for the South Bay" },
-      {
-        type: "ul",
-        items: [
-          "Entry-level coating: 1 – 2 years",
-          "Mid-tier: around 3 years",
-          "Top-tier, professionally applied and maintained: 5 years or more",
-        ],
-      },
-      { type: "h2", text: "How to tell it's wearing off" },
-      {
-        type: "p",
-        text: "Monitor water-beading behavior. Healthy coatings produce tight water beads that roll off; a fading coating causes water to sheet flat. Other signs: rougher paint texture under your fingertips, or diminished gloss in direct sunlight.",
+        "type": "p",
+        "text": "Ceramic coating durability varies. The product, surface preparation, driving conditions, and maintenance all influence how long a coating performs. Ask your installer about the expected service life and care requirements for the specific product used on your vehicle."
       },
       {
-        type: "pull",
-        text: "A coating that still beads is doing its job. A coating that sheets is asking for a top-up.",
+        "type": "h2",
+        "text": "What affects coating durability?"
       },
-      { type: "h2", text: "Why South Bay drivers trust us" },
       {
-        type: "p",
-        text: "Integrity Auto Salon has coated hundreds of South Bay vehicles and understands coastal paint challenges. We emphasize proper preparation, use tested professional-grade products, and give honest recommendations without upsells or shortcuts.",
+        "type": "p",
+        "text": "Product and application. Ceramic coatings differ in their formulation and application requirements. Follow the product-specific guidance provided with your service."
       },
-      { type: "h2", text: "Ready for an honest assessment?" },
       {
-        type: "p",
-        text: "Schedule a consultation at the shop or call for an honest look at your vehicle's coating condition.",
+        "type": "p",
+        "text": "Surface preparation. The vehicle’s surfaces need to be prepared for the coating being applied. The amount of cleaning and polishing required depends on their condition."
       },
+      {
+        "type": "p",
+        "text": "Exposure and maintenance. Sun, road film, salt air, and washing methods can affect the coating and the appearance of the vehicle. Regular care helps keep contaminants from building up."
+      },
+      {
+        "type": "h2",
+        "text": "Does coastal exposure matter?"
+      },
+      {
+        "type": "p",
+        "text": "Vehicles used near the coast may be exposed to salt air and moisture as well as sunlight and road contaminants. Wash the vehicle regularly using methods recommended for its coating, and remove bird droppings and other contaminants promptly."
+      },
+      {
+        "type": "h2",
+        "text": "How can I tell whether a coating needs attention?"
+      },
+      {
+        "type": "p",
+        "text": "Water behavior can change when a surface is dirty or contaminated, so reduced beading does not automatically mean the coating has failed. If washing does not restore the expected behavior, ask a professional to inspect the surface."
+      },
+      {
+        "type": "h2",
+        "text": "Can I make a coating last longer?"
+      },
+      {
+        "type": "p",
+        "text": "Follow the care instructions for the product used, use suitable wash products, and avoid abrasive cleaning methods. Ask your installer when a maintenance inspection is appropriate."
+      },
+      {
+        "type": "h2",
+        "text": "Discuss Your Vehicle"
+      },
+      {
+        "type": "p",
+        "text": "Have questions about a coating or its condition? Contact Integrity Auto Salon to discuss your vehicle and care options."
+      }
     ],
   },
 
   {
     slug: "ceramic-coating-vs-wax-vs-ppf",
-    title: "Ceramic Coating vs. Wax vs. PPF: Which Is Right for Your Car?",
+    title: "Ceramic Coating vs. Wax vs. Paint Protection Film",
     category: "Comparison",
     date: "June 16, 2026",
     read: "5 min read",
     excerpt:
-      "Wax, ceramic, and PPF solve three different problems. Here's how to pick based on how you actually use the car.",
-    author: "Michael Jordan",
+      "Compare wax, ceramic coating, and paint protection film to understand their benefits, limitations, and maintenance needs.",
+    author: "Integrity Auto Cal",
     cover:
       "/paint-detail.webp",
     live: true,
     highlights: [
-      "Wax is cheap, easy, and gone in six weeks",
-      "Ceramic chemically bonds and lasts years",
-      "PPF is the heavy-duty option for impact zones",
+      "Wax offers temporary protection and requires regular reapplication.",
+      "Ceramic coating can enhance gloss and make cleaning easier.",
+      "Paint protection film is a physical film used for added impact protection."
     ],
     blocks: [
       {
-        type: "p",
-        text: "There is no single answer to “ceramic vs. wax vs. PPF.” The right pick depends on how much you care about the car, how you drive it, and where it lives. Here's the honest version.",
-      },
-      { type: "h2", text: "Wax: cheap, easy, gone in six weeks" },
-      {
-        type: "p",
-        text: "Wax is an affordable, do-it-yourself option with an appealing glossy finish. But it deteriorates quickly — six to eight weeks is typical. “One good rain and half of it's gone.” Coastal environments like Redondo and Hermosa Beach are especially hostile to wax: salt air, UV, and humidity all shorten its life. Expect to reapply regularly.",
-      },
-      { type: "h2", text: "Ceramic coating: the one that actually holds up" },
-      {
-        type: "p",
-        text: "Ceramic coating chemically bonds to the paint rather than sitting on top of it. It resists water, bird droppings, and UV damage for years. Across a multi-year window, ceramic usually wins on cost compared to repeated wax jobs. Professional ceramic packages start around $999, depending on how much paint prep the car needs.",
-      },
-      { type: "h2", text: "PPF: the heavy-duty option (when you need it)" },
-      {
-        type: "p",
-        text: "Paint protection film is physical armor against rock chips and road debris. Full-vehicle PPF usually runs $2,000 – $7,000+. For a lot of owners the sweet spot is a hybrid: PPF on the front bumper, hood, and mirrors — ceramic coating everywhere else.",
-      },
-      { type: "h2", text: "So which one?" },
-      {
-        type: "ul",
-        items: [
-          "Wax: budget-conscious owners who don't mind frequent reapplication, and who park away from salt air or long highway miles.",
-          "Ceramic coating: most South Bay drivers who want real protection from salt air and UV without the monthly maintenance.",
-          "PPF: luxury and performance vehicles, highway commuters, or anyone who wants maximum impact protection where rock chips happen.",
-        ],
+        "type": "p",
+        "text": "Wax, ceramic coating, and paint protection film can all help care for a vehicle’s finish, but they serve different purposes. The right choice depends on your budget, the protection you want, and how you use your vehicle."
       },
       {
-        type: "pull",
-        text: "If you're going to keep the car for more than two years, ceramic almost always pays for itself.",
+        "type": "h2",
+        "text": "Wax"
       },
-      { type: "h2", text: "Come talk to us at Integrity Auto Salon" },
       {
-        type: "p",
-        text: "Integrity Auto Salon in Redondo Beach offers ceramic coating consultations without a pressure sale. Every package includes full decontamination and paint correction before any coating goes on. Call us or book an in-person look.",
+        "type": "p",
+        "text": "Wax adds gloss and a temporary protective layer. It generally requires more frequent reapplication than a ceramic coating. How long it lasts depends on the product and conditions."
       },
+      {
+        "type": "p",
+        "text": "Consider wax if you want a relatively simple way to enhance appearance and are comfortable maintaining it regularly."
+      },
+      {
+        "type": "h2",
+        "text": "Ceramic coating"
+      },
+      {
+        "type": "p",
+        "text": "Ceramic coating adds a protective layer that can enhance gloss, encourage water to bead, and make cleaning easier. It does not make paint scratch-proof, and regular washing is still necessary."
+      },
+      {
+        "type": "p",
+        "text": "Consider ceramic coating if you want longer-term surface protection and easier routine maintenance."
+      },
+      {
+        "type": "h2",
+        "text": "Paint protection film"
+      },
+      {
+        "type": "p",
+        "text": "Paint protection film, often called PPF, is a physical film applied to selected painted surfaces. It is commonly used where drivers want added protection against road debris and minor impacts."
+      },
+      {
+        "type": "p",
+        "text": "Consider PPF if protection against chips and road debris is a priority."
+      },
+      {
+        "type": "h2",
+        "text": "Can these products be combined?"
+      },
+      {
+        "type": "p",
+        "text": "Some owners use film on selected areas and a coating on other surfaces. Product compatibility and installation requirements should be confirmed with the providers involved."
+      },
+      {
+        "type": "h2",
+        "text": "Which option is right for you?"
+      },
+      {
+        "type": "p",
+        "text": "Consider the areas you want to protect, the conditions your vehicle faces, your maintenance preferences, and your budget. Ask for a clear explanation of preparation, coverage, aftercare, and pricing before choosing a service."
+      },
+      {
+        "type": "h2",
+        "text": "Discuss Ceramic Coating"
+      },
+      {
+        "type": "p",
+        "text": "If you’re considering ceramic coating, contact Integrity Auto Salon to discuss your vehicle and request a quote."
+      }
     ],
   },
 
   {
     slug: "5-signs-your-car-needs-paint-correction",
-    title: "5 Signs Your Car Needs Paint Correction Before It's Too Late",
+    title: "5 Signs Your Car May Benefit From Paint Correction",
     category: "Paint Correction",
     date: "June 16, 2026",
     read: "8 min read",
     excerpt:
-      "Most owners don't notice paint damage until it's expensive. Five signals that your paint is sending up a distress flare right now.",
-    author: "Michael Jordan",
+      "Learn how to recognize swirls, dullness, water spots, and other paint concerns that may benefit from a professional assessment.",
+    author: "Integrity Auto Cal",
     cover:
       "/black-corvette.webp",
     live: true,
     highlights: [
-      "Catch it early — same job is a fraction of the cost",
-      "Correction before coating is non-negotiable",
-      "Coastal cars oxidize faster than inland cars",
+      "Swirls and dullness can have different causes.",
+      "Water spots and scratches vary in severity.",
+      "An assessment can determine whether polishing is appropriate."
     ],
     blocks: [
       {
-        type: "p",
-        text: "Most people don't notice what's happening to their car's paint until the damage is significant — and by then, fixing it costs a lot more time and money than it would have six months earlier. Paint correction is for anyone who wants their car to hold its value and not look ten years older than it actually is. Here are five signs your paint is sending up a distress signal right now.",
-      },
-      { type: "h2", text: "1. You see swirl marks in direct sunlight" },
-      {
-        type: "p",
-        text: "Park your car in direct sunlight, in a bright garage, or under a parking-lot lamp, and take a good look at the hood or roof. See those circular scratches spinning outward from a center point? Those are swirl marks.",
+        "type": "p",
+        "text": "Paint correction uses machine polishing to reduce the appearance of suitable imperfections in a vehicle’s finish. It cannot repair every type of damage, so an assessment is the best way to understand what can be improved safely."
       },
       {
-        type: "p",
-        text: "They come from washing your car with a dirty sponge, running it through an automated car wash, or wiping it down with the wrong cloth. Over time they pile up — and what starts as a minor issue turns your paint from glossy to just flat-looking.",
+        "type": "h2",
+        "text": "1. Swirl marks are visible in bright light"
       },
       {
-        type: "p",
-        text: "The earlier you address them, the less correction the paint needs. Leave it long enough, and you're looking at a much deeper cut to get back to clean.",
-      },
-      { type: "h2", text: "2. Your paint looks dull no matter how much you wash it" },
-      {
-        type: "p",
-        text: "You wash the car. Comes out looking okay for a day. Then it goes right back to looking dull and lifeless. That's not dirt. That's oxidation — the clear coat breaking down from UV exposure. It happens faster near the coast, where the sun is relentless and salt air speeds up the process.",
+        "type": "p",
+        "text": "Fine circular marks can become noticeable in direct sunlight or under strong lighting. They may result from washing, drying, or other contact with the finish. Depending on their depth and the condition of the paint, polishing may reduce their appearance."
       },
       {
-        type: "p",
-        text: "Once oxidation sets in, no amount of washing brings the gloss back. That's paint-correction territory. Catch it early and a one-step polish usually does it. Let it go, and you're into wet sanding or full-panel work. The difference in cost is significant.",
-      },
-      { type: "h2", text: "3. Water spots that won't come off" },
-      {
-        type: "p",
-        text: "Not every water spot is a big deal. But if you've got spots that are still there after a proper wash — white, chalky rings that look etched into the surface — that's mineral-deposit damage. Hard water, ocean spray, sprinkler water left to bake in the sun. The minerals in the water literally etch into the clear coat.",
+        "type": "h2",
+        "text": "2. The finish looks dull"
       },
       {
-        type: "p",
-        text: "A regular wash doesn't touch them. You need a chemical decontamination pass at minimum, and if they've gone deep enough, mechanical polishing to get them out. Left alone, they keep etching. What's fixable now might not be fixable in a year without repainting.",
-      },
-      { type: "h2", text: "4. Scratches you can feel with your fingernail" },
-      {
-        type: "p",
-        text: "Run your fingernail lightly over a scratch on your car. If your nail catches and falls into the scratch, it's gone through the clear coat. Scratches that live only in the clear coat can be polished out. Once it's into the base coat or primer, you're in respray territory for that panel.",
+        "type": "p",
+        "text": "A dull appearance can have several causes, including surface contamination or oxidation. Cleaning and inspection help determine whether polishing is appropriate and what improvement is possible."
       },
       {
-        type: "p",
-        text: "Paint correction can still help surrounding areas and prevent the damage from spreading, but the deeper the scratch, the fewer options you have. Don't ignore scratches because they look small — small can become a rust entry point, especially on a coastal car.",
-      },
-      { type: "h2", text: "5. You're about to get a ceramic coating" },
-      {
-        type: "p",
-        text: "This one surprises people. If you're planning to get ceramic coating applied, your paint needs to be corrected first — full stop. Ceramic coating locks onto whatever surface it bonds to. Skip the correction step, and you're sealing in every scratch, swirl and imperfection under a protective layer. They'll be even more visible afterward because the gloss of the coating makes everything underneath stand out.",
+        "type": "h2",
+        "text": "3. Water spots remain after washing"
       },
       {
-        type: "pull",
-        text: "Any shop that's willing to coat your car without doing at least a basic correction pass first is cutting corners. It's not just lazy — it's bad work.",
-      },
-      { type: "h2", text: "Get it fixed before it gets worse" },
-      {
-        type: "p",
-        text: "We see cars every week that could've been a quick one-step polish six months ago and are now a two-day correction job. Not because the owner didn't care — just because nobody told them what to look for.",
+        "type": "p",
+        "text": "Mineral deposits can leave visible marks on the finish. Some may be removed with appropriate cleaning; others may have etched the surface and require further assessment. Results depend on their severity."
       },
       {
-        type: "p",
-        text: "At Integrity Auto Salon, we do a full paint inspection before we recommend anything. If your car needs correction, we tell you what level and why. If it doesn't, we tell you that too.",
+        "type": "h2",
+        "text": "4. Scratches are visible in the paint"
       },
       {
-        type: "p",
-        text: "We do single-stage and multi-stage paint correction for cars across Redondo Beach, Hermosa Beach, Manhattan Beach, Palos Verdes and nearby. Every correction job gets a proper decontamination first, and if you're going straight into a ceramic coating after, we handle that as a package.",
+        "type": "p",
+        "text": "Light scratches may be improved through polishing, while deeper scratches can require a different repair. A scratch that catches a fingernail may be too deep to polish away completely, but touch alone cannot establish its depth."
       },
+      {
+        "type": "h2",
+        "text": "5. You’re considering a ceramic coating"
+      },
+      {
+        "type": "p",
+        "text": "A coating is applied over the prepared surface, so this is a useful time to decide whether you want to improve visible imperfections first. The level of correction should reflect the vehicle’s condition, your goals, and the agreed quote."
+      },
+      {
+        "type": "h2",
+        "text": "Ask for a Paint Assessment"
+      },
+      {
+        "type": "p",
+        "text": "If you’re unsure what your vehicle needs, contact Integrity Auto Salon. We can discuss the finish, your goals, and the available paint correction options."
+      }
     ],
   },
 
   // Teaser-only entries (not yet migrated — show as "coming soon" in the listing)
   {
     slug: "how-to-wash-ceramic-coated-car",
-    title: "How to Wash a Ceramic-Coated Car Without Ruining the Coating",
+    title: "How to Wash a Ceramic-Coated Car",
     category: "Aftercare",
     date: "August 2026",
     read: "5 min read",
     excerpt:
-      "A straightforward wash protocol that keeps your ceramic coating beading for years, not months.",
-    author: "Michael Jordan",
+      "Learn the basics of washing a coated vehicle and following its care instructions.",
+    author: "Integrity Auto Cal",
     cover:
       "/interior-detail.webp",
     live: false,
@@ -250,13 +269,13 @@ export const posts: readonly Post[] = [
   },
   {
     slug: "salt-air-sun-coastal-la-paint-protection",
-    title: "Salt Air & Sun: Why Coastal LA Vehicles Need Extra Paint Protection",
+    title: "Protecting Your Vehicle From Sun and Coastal Exposure",
     category: "Protection",
     date: "August 2026",
     read: "6 min read",
     excerpt:
-      "A field guide to the two forces that take the biggest toll on paint along the LA coast — and what to do about them.",
-    author: "Michael Jordan",
+      "Explore practical ways to care for a vehicle exposed to sun, salt air, and everyday contaminants.",
+    author: "Integrity Auto Cal",
     cover:
       "/silver-corvette.webp",
     live: false,
@@ -264,13 +283,13 @@ export const posts: readonly Post[] = [
   },
   {
     slug: "best-ceramic-coating-in-redondo-beach",
-    title: "Best Ceramic Coating in Redondo Beach, CA: What to Look For",
+    title: "Choosing a Ceramic Coating Provider",
     category: "Ceramic Coating",
     date: "July 2026",
     read: "4 min read",
     excerpt:
-      "The specific things worth asking a shop before you hand over the keys for a multi-year coating.",
-    author: "Michael Jordan",
+      "Learn which questions to ask about preparation, product choice, aftercare, and your quote.",
+    author: "Integrity Auto Cal",
     cover:
       "/bmw-hood.webp",
     live: false,

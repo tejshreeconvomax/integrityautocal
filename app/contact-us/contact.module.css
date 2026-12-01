@@ -1,0 +1,16 @@
+.hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(720px, 100svh); padding: 7rem 0 3rem; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.1); background: #090909; }
+.heroImage { z-index: -2; object-fit: cover; object-position: center; }
+.heroOverlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5,5,5,.96), rgba(5,5,5,.82) 43%, rgba(5,5,5,.25)), linear-gradient(0deg, #0a0a0a, transparent 35%); }
+.heroContent { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 3rem; }
+.contactPage .heroTitle { margin-top: 1.5rem; font-size: clamp(3rem, 6.5vw, 7.5rem); line-height: .9; letter-spacing: -.025em; color: white; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.heroTitle span { display: block; white-space: nowrap; }
+.process { background: linear-gradient(90deg, rgba(10,10,10,.97), rgba(10,10,10,.86)), url('/paint-detail.webp') center / cover; }
+.reviews { background: linear-gradient(90deg, rgba(10,10,10,.94), rgba(55,4,3,.84)), url('/wheel-detail.webp') center / cover; }
+.contactPage > section:last-of-type img { opacity: .5; }
+@media (max-width: 767px) {
+  .hero { min-height: min(640px, 100svh); padding: 7rem 0 3rem; }
+  .heroContent { padding: 0 1.5rem; }
+  .contactPage .heroTitle { font-size: clamp(2.1rem, 9vw, 4rem); }
+  .heroImage { object-position: 60% center; }
+  .heroOverlay { background: linear-gradient(90deg, rgba(5,5,5,.92), rgba(5,5,5,.52)), linear-gradient(0deg, #0a0a0a, transparent 40%); }
+}

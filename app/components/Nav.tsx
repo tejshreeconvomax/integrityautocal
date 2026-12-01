@@ -12,7 +12,7 @@ const links = [
   { label: "Service Areas", href: "/areas/redondo-beach" },
   { label: "Gallery", href: "/#work" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact-us" },
 ] as const;
 
 function subscribeToHash(callback: () => void) {
@@ -44,6 +44,7 @@ function getActiveLink(pathname: string, hash: string) {
   if (pathname === "/services" || pathname.startsWith("/services/")) return "Services";
   if (pathname === "/areas" || pathname.startsWith("/areas/")) return "Service Areas";
   if (pathname === "/blog" || pathname.startsWith("/blog/")) return "Blog";
+  if (pathname === "/contact-us") return "Contact Us";
   return null;
 }
 
@@ -115,7 +116,7 @@ export default function Nav() {
               323-688-8846
             </a>
             <Link
-              href={"/#contact" as never}
+              href={"/contact-us" as never}
               className="group hidden items-center gap-2 whitespace-nowrap rounded-md bg-red px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#ff1818] hover:shadow-[0_8px_22px_rgba(224,6,6,.24)] lg:inline-flex xl:px-5 xl:py-3"
             >
               Get a quote

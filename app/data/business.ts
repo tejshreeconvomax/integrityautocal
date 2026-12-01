@@ -7,6 +7,8 @@ export const business = {
   zip: "90277",
   phone: "323-688-8846",
   phoneHref: "tel:+13236888846",
+  email: "sales@iasbysam.com",
+  emailHref: "mailto:sales@iasbysam.com",
   hours: "Mon – Sun · 9:00 AM – 6:00 PM",
   reviewsCount: 55,
   reviewsRating: "Excellent",

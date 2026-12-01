@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Service Areas", href: "/#areas" },
   { label: "Gallery", href: "/#work" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact-us" },
 ] as const;
 
 const socialLinks = [
@@ -84,7 +84,7 @@ export default function Footer() {
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-off/90 lg:grid-cols-1">
             {navLinks.map((link) => <li key={link.href}><Link href={link.href as never} className="transition-colors duration-300 hover:text-red">{link.label}</Link></li>)}
           </ul>
-          <Link href={"/#contact" as never} className="group mt-6 inline-flex items-center gap-3 rounded-md bg-red px-6 py-3.5 text-xs font-bold uppercase tracking-[.16em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ff1818] hover:shadow-[0_12px_30px_rgba(225,6,0,.3)]">
+          <Link href={"/contact-us" as never} className="group mt-6 inline-flex items-center gap-3 rounded-md bg-red px-6 py-3.5 text-xs font-bold uppercase tracking-[.16em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ff1818] hover:shadow-[0_12px_30px_rgba(225,6,0,.3)]">
             Get a quote
             <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
           </Link>
