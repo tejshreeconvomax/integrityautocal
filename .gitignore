@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/.codex-media-deps/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe
 
 # debug
 npm-debug.log*
